@@ -84,6 +84,79 @@
     }
   ],
   "schema_version": 1,
+  "staff": [
+    {
+      "id": "dumbledore",
+      "name": "Dumbledore",
+      "role": "Coordinator \u00b7 front door",
+      "percent_used": 41,
+      "reserve_percent_used": 0,
+      "resets_at": "2026-12-26T21:18:00+05:30",
+      "updated_at": "2026-12-26T02:26:55+05:30",
+      "note": "Main Muse \u2014 single-writer of the pulse core",
+      "readings": [
+        {
+          "at": "2026-12-20T12:00:00+05:30",
+          "percent_used": 4
+        },
+        {
+          "at": "2026-12-25T01:54:00+05:30",
+          "percent_used": 24
+        },
+        {
+          "at": "2026-12-25T03:27:25+05:30",
+          "percent_used": 30
+        },
+        {
+          "at": "2026-12-25T07:56:04+05:30",
+          "percent_used": 31
+        },
+        {
+          "at": "2026-12-25T09:56:55+05:30",
+          "percent_used": 32
+        },
+        {
+          "at": "2026-12-25T11:58:39+05:30",
+          "percent_used": 32
+        },
+        {
+          "at": "2026-12-25T13:58:34+05:30",
+          "percent_used": 33
+        },
+        {
+          "at": "2026-12-25T14:56:07+05:30",
+          "percent_used": 37
+        },
+        {
+          "at": "2026-12-25T16:00:06+05:30",
+          "percent_used": 38
+        },
+        {
+          "at": "2026-12-26T00:57:44+05:30",
+          "percent_used": 39
+        },
+        {
+          "at": "2026-12-26T01:28:30+05:30",
+          "percent_used": 40
+        },
+        {
+          "at": "2026-12-26T02:26:55+05:30",
+          "percent_used": 41
+        }
+      ]
+    },
+    {
+      "id": "hermoine",
+      "name": "Hermoine",
+      "role": "Knowledge \u00b7 reading \u00b7 study",
+      "percent_used": null,
+      "reserve_percent_used": null,
+      "resets_at": null,
+      "updated_at": null,
+      "note": "Pilot week \u2014 review ~2 Jan",
+      "readings": []
+    }
+  ],
   "usage": {
     "current_week": {
       "percent_used": 41,
