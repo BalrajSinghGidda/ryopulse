@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T00:59:52+05:30",
+  "generated_at": "2026-12-26T01:28:30+05:30",
   "owner": {
     "muse": "Dumbledore",
     "name": "Balraj",
@@ -86,7 +86,7 @@
   "schema_version": 1,
   "usage": {
     "current_week": {
-      "percent_used": 39,
+      "percent_used": 40,
       "reserve": {
         "percent_used": 0,
         "total_label": "2B"
@@ -154,6 +154,12 @@
       {
         "at": "2026-12-26T00:57:44+05:30",
         "percent_used": 39,
+        "reserve_percent_used": 0,
+        "source": "chat-driven recorder"
+      },
+      {
+        "at": "2026-12-26T01:28:30+05:30",
+        "percent_used": 40,
         "reserve_percent_used": 0,
         "source": "chat-driven recorder"
       }
