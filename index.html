@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RyoPulse — Balraj + Harry HQ</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%23ff3355'/%3E%3Ctext x='50' y='68' font-size='52' text-anchor='middle' fill='white'%3E%E2%99%A5%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geologica:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#070304; --card:#150a0e; --card2:#1c0d13; --primary:#ff3355;
+  --muted:#b8a6ab; --border:#3a1f28; --text:#ffffff; --teal:#2dd4bf;
+  --cut:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);
+  font-family:"Geologica","Segoe UI",system-ui,-apple-system,sans-serif;
+  min-height:100vh}
+a{color:var(--primary);text-decoration:none}
+a:hover{text-decoration:underline}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+.layout{display:flex;min-height:100vh}
+/* ---------- sidebar ---------- */
+.sidebar{width:232px;flex:0 0 232px;border-right:1px solid var(--border);
+  padding:20px 14px;display:flex;flex-direction:column;gap:6px;
+  position:sticky;top:0;height:100vh;background:#0a0406}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:19px;padding:2px 8px 16px}
+.brand .heart{color:var(--primary);font-size:21px}
+.brand .refresh{margin-left:auto;color:var(--muted);font-size:17px;padding:4px 7px;border-radius:8px}
+.brand .refresh:hover{color:var(--text);background:var(--card2)}
+.brand .refresh.spin{animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.navbtn{display:flex;align-items:center;gap:10px;width:100%;text-align:left;
+  padding:9px 12px;border-radius:9px;color:var(--muted);font-size:15px;font-weight:500}
+.navbtn:hover{color:var(--text);background:var(--card)}
+.navbtn.active{color:var(--text);background:var(--card2)}
+.navbtn .ico{width:18px;text-align:center;flex:0 0 18px}
+.side-spacer{flex:1}
+.pulse-core{border:1px solid var(--border);background:var(--card);padding:12px 14px;
+  clip-path:polygon(var(--cut) 0,100% 0,100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%,0 var(--cut))}
+.pulse-core .t{font-weight:700;font-size:14px}
+.pulse-core .s{color:var(--muted);font-size:12.5px;margin-top:3px;line-height:1.45}
+.pulse-core .live{color:var(--teal);font-weight:600}
+.side-foot{display:flex;align-items:center;gap:10px;padding:12px 8px 2px}
+.side-foot .avatar{width:34px;height:34px;font-size:16px}
+.side-foot .n{font-size:13.5px;font-weight:700;line-height:1.25}
+.side-foot .s{font-size:12px;color:var(--muted)}
+.side-foot .dot{color:var(--teal)}
+/* ---------- main ---------- */
+.main{flex:1;min-width:0;padding:22px 30px 48px;max-width:1240px;margin:0 auto;width:100%}
+.topbar{display:flex;align-items:baseline;justify-content:space-between;gap:14px;margin-bottom:22px}
+.topbar h2{font-size:16px;font-weight:600}
+.topbar .updated{color:var(--muted);font-size:13px;text-align:right}
+.profile{display:flex;align-items:center;gap:18px;margin-bottom:24px}
+.avatar{width:76px;height:76px;border-radius:50%;background:var(--primary);
+  display:flex;align-items:center;justify-content:center;font-size:36px;color:#fff;flex:0 0 auto}
+.profile h1{font-size:31px;font-weight:800;letter-spacing:-.01em}
+.profile .handle{color:var(--muted);margin-top:3px;font-size:15px}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:16px}
+.card{background:var(--card);border:1px solid var(--border);padding:18px 20px;
+  clip-path:polygon(var(--cut) 0,100% 0,100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%,0 var(--cut))}
+.card .ico{color:var(--muted);font-size:16px;margin-bottom:10px}
+.card .big{font-size:38px;font-weight:800;line-height:1}
+.card .big small{font-size:20px;font-weight:600;color:var(--muted)}
+.card .label{color:var(--muted);font-size:13.5px;margin-top:8px;line-height:1.45}
+.bar{height:6px;background:#2a141c;border-radius:3px;margin-top:13px;position:relative}
+.bar .fill{height:100%;background:var(--primary);border-radius:3px;min-width:2px}
+.bar .flag{position:absolute;top:-3px;width:2px;height:12px;background:#f5c542}
+.flag-note{color:var(--muted);font-size:12px;margin-top:7px}
+.panel{background:var(--card);border:1px solid var(--border);padding:22px 24px;margin-bottom:16px;
+  clip-path:polygon(var(--cut) 0,100% 0,100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%,0 var(--cut))}
+.panel h3{font-size:19px;font-weight:700;margin-bottom:16px}
+.contrib-stats{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:8px}
+.contrib-stats .v{font-size:32px;font-weight:800}
+.contrib-stats .l{color:var(--muted);font-size:13px;margin-top:3px}
+.contrib-stats .mid{text-align:center}.contrib-stats .right{text-align:right}
+.mountain{width:100%;height:110px;display:block;margin:6px 0 2px}
+.heat-wrap{overflow-x:auto;padding-bottom:6px;scrollbar-color:var(--border) transparent}
+.heat-inner{min-width:920px}
+.months{display:grid;grid-template-columns:repeat(53,1fr);gap:3px;color:var(--muted);
+  font-size:11.5px;margin-bottom:6px}
+.heat{display:grid;grid-template-rows:repeat(7,15px);grid-auto-flow:column;
+  grid-auto-columns:1fr;gap:3px}
+.cell{border-radius:3px;background:#241118;cursor:pointer;border:1px solid transparent;min-width:13px}
+.cell:hover{border-color:#fff}
+.cell.future{background:transparent;cursor:default}
+.cell.future:hover{border-color:transparent}
+.cell.unknown{background:repeating-linear-gradient(45deg,#1d0e14 0 3px,#12070b 3px 6px)}
+.cell.sat.unknown{box-shadow:inset 0 0 0 1px rgba(45,212,191,.55)}
+.cell.selected{border-color:#fff;box-shadow:0 0 0 1px #fff}
+.heat-foot{display:flex;justify-content:space-between;align-items:center;gap:14px;
+  color:var(--muted);font-size:12.5px;margin-top:10px;flex-wrap:wrap}
+.legend{display:flex;align-items:center;gap:4px}
+.legend .cell{width:13px;height:13px;cursor:default}
+.legend .cell:hover{border-color:transparent}
+.sat-key{color:var(--teal)}
+.day-detail{border:1px solid var(--border);background:var(--card2);padding:16px 18px;margin-top:14px;
+  clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
+.day-detail h4{font-size:16px;margin-bottom:4px}
+.day-detail .sub{color:var(--muted);font-size:13px;margin-bottom:10px}
+.reset-banner{border:1px solid rgba(45,212,191,.5);color:var(--teal);border-radius:8px;
+  padding:8px 12px;font-size:13.5px;margin-bottom:12px}
+.reading-row{display:flex;gap:14px;align-items:baseline;padding:7px 0;border-top:1px solid #26131b;font-size:14px;flex-wrap:wrap}
+.reading-row .time{font-weight:700;min-width:86px}
+.reading-row .pct{min-width:52px}
+.reading-row .gain{color:var(--primary);font-weight:700;min-width:64px}
+.reading-row .src{color:var(--muted);font-size:12.5px}
+.reset-divider{color:var(--teal);font-size:12.5px;font-weight:700;letter-spacing:.04em;
+  text-transform:uppercase;padding:9px 0 2px;border-top:1px dashed rgba(45,212,191,.5)}
+.empty{color:var(--muted);font-size:14px;line-height:1.55}
+.activity-row{display:flex;gap:14px;align-items:baseline;padding:9px 0;border-top:1px solid #26131b;font-size:14px;flex-wrap:wrap}
+.activity-row:first-of-type{border-top:none}
+.activity-row .when{color:var(--muted);min-width:150px;font-size:13px}
+.activity-row .gain{color:var(--primary);font-weight:700}
+.project{border-top:1px solid #26131b;padding:16px 0}
+.project:first-of-type{border-top:none;padding-top:2px}
+.project .head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.project .name{font-size:17px;font-weight:700}
+.chip{font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;
+  padding:3px 9px;border-radius:20px;border:1px solid var(--border);color:var(--muted)}
+.chip.building{color:#fff;background:var(--primary);border-color:var(--primary)}
+.chip.active{color:var(--teal);border-color:rgba(45,212,191,.55)}
+.project .phase{margin-top:7px;font-size:14.5px}
+.project .meta{color:var(--muted);font-size:13px;margin-top:5px;line-height:1.6}
+.view{display:none}.view.active{display:block}
+.error{border:1px solid var(--primary);color:#ffb3c0;border-radius:10px;padding:14px 16px;margin-bottom:16px;font-size:14px}
+@media(max-width:900px){.cards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){
+  .layout{flex-direction:column}
+  .sidebar{width:100%;flex:none;height:auto;position:static;flex-direction:row;
+    flex-wrap:wrap;align-items:center;padding:12px 14px}
+  .brand{padding:2px 4px}
+  .navbtn{width:auto;padding:7px 10px}
+  .side-spacer,.pulse-core,.side-foot{display:none}
+  .main{padding:18px 16px 40px}
+  .profile h1{font-size:24px}.avatar{width:58px;height:58px;font-size:27px}
+  .contrib-stats .v{font-size:25px}
+}
+@media(max-width:460px){.cards{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="brand"><span class="heart">♥</span>RyoPulse
+      <button class="refresh" id="refreshBtn" title="Refresh data" aria-label="Refresh data">⟳</button>
+    </div>
+    <button class="navbtn active" data-view="home"><span class="ico">⌂</span>Home</button>
+    <button class="navbtn" data-view="projects"><span class="ico">▭</span>Projects</button>
+    <button class="navbtn" data-view="checkins"><span class="ico">☑</span>Check-ins</button>
+    <div class="side-spacer"></div>
+    <div class="pulse-core">
+      <div class="t">pulse core</div>
+      <div class="s" id="pulseCore">loading…</div>
+    </div>
+    <button class="navbtn" data-view="settings" style="margin-top:10px"><span class="ico">⚙</span>Settings</button>
+    <div class="side-foot">
+      <div class="avatar">♥</div>
+      <div><div class="n">Balraj + Harry</div>
+      <div class="s"><span class="dot">●</span> synced core</div></div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="topbar"><h2 id="pageTitle">Home</h2><div class="updated" id="updatedTop"></div></div>
+    <div id="errorBox"></div>
+
+    <section class="view active" id="view-home">
+      <div class="profile">
+        <div class="avatar">♥</div>
+        <div><h1>Balraj + Harry Potter</h1>
+        <div class="handle">@balraj+harry · HQ dashboard</div></div>
+      </div>
+      <div class="cards" id="statCards"></div>
+
+      <div class="panel">
+        <h3>Contributions</h3>
+        <div class="contrib-stats" id="contribStats"></div>
+        <svg class="mountain" id="mountain" preserveAspectRatio="none" aria-hidden="true"></svg>
+        <div class="heat-wrap" id="heatWrap"><div class="heat-inner">
+          <div class="months" id="months"></div>
+          <div class="heat" id="heat"></div>
+        </div></div>
+        <div class="heat-foot">
+          <span id="heatRange"></span>
+          <span class="legend" id="legend"></span>
+        </div>
+        <div id="dayDetail"></div>
+      </div>
+
+      <div class="panel"><h3>Recent activity</h3><div id="activity"></div></div>
+      <div class="panel" id="weeklyPanel" hidden><h3>Weekly reports</h3><div id="weekly"></div></div>
+      <div class="panel"><h3>Projects</h3><div id="projectsHome"></div></div>
+    </section>
+
+    <section class="view" id="view-projects">
+      <div class="panel"><h3>Projects</h3><div id="projectsPage"></div></div>
+    </section>
+
+    <section class="view" id="view-checkins">
+      <div class="panel"><h3>Check-ins</h3>
+        <p class="empty">Check-ins live in the Muse Space version of RyoPulse and are
+        read-only here. This standalone page mirrors the usage feed and projects;
+        add or tick off check-ins in the Space, and they stay safe there.</p>
+      </div>
+    </section>
+
+    <section class="view" id="view-settings">
+      <div class="panel"><h3>Settings</h3>
+        <p class="empty" id="settingsBody">Theme: Tendril dark plum (fixed on this standalone page).
+        Data source: <b>pulse.json</b> beside this page, fetched fresh on open and on refresh.
+        Readings every 2 hours, 8am–12am IST; Saturday column marks the 9:18pm weekly reset.</p>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+"use strict";
+const IST = 5.5 * 3600 * 1000;
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g,
+  c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+/* IST calendar helpers: shift epoch by +5:30, read UTC parts */
+const istParts = t => { const d = new Date(t + IST);
+  return {y:d.getUTCFullYear(), m:d.getUTCMonth(), d:d.getUTCDate(),
+          dow:d.getUTCDay(), hh:d.getUTCHours(), mm:d.getUTCMinutes()}; };
+const dayKey = t => { const p = istParts(t);
+  return p.y + "-" + String(p.m+1).padStart(2,"0") + "-" + String(p.d).padStart(2,"0"); };
+const keyToTime = k => { const [y,m,d] = k.split("-").map(Number);
+  return Date.UTC(y, m-1, d) - IST; };
+const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const DAYS = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+function fmtDay(k){ const p = istParts(keyToTime(k));
+  return DAYS[p.dow] + " " + p.d + " " + MONTHS[p.m] + " " + p.y; }
+function fmtTime(t){ const p = istParts(t); let h = p.hh % 12; if(!h) h = 12;
+  return h + ":" + String(p.mm).padStart(2,"0") + (p.hh < 12 ? "am" : "pm"); }
+function fmtStamp(iso){ const t = Date.parse(iso); if(isNaN(t)) return esc(iso);
+  const p = istParts(t);
+  return p.d + " " + MONTHS[p.m] + ", " + fmtTime(t) + " IST"; }
+
+let pulse = null, selectedDay = null;
+
+/* Daily points: gain since previous reading, attributed to the reading's IST
+   day. First reading counts its full percent. A drop means the Saturday
+   9:18pm reset was crossed: gain = post-reset percent, so a Saturday's
+   total = pre-reset gain that day + post-reset percent (counts across the
+   reset instead of collapsing). Days with no readings stay unknown. */
+function computeDays(readings){
+  const days = new Map(); let prev = null;
+  for(const r of readings){
+    const t = Date.parse(r.at), k = dayKey(t);
+    let gain;
+    if(prev === null) gain = r.percent_used;
+    else if(r.percent_used >= prev) gain = r.percent_used - prev;
+    else gain = r.percent_used; /* reset crossed */
+    gain = Math.round(gain * 10) / 10;
+    if(!days.has(k)) days.set(k, {key:k, points:0, readings:[]});
+    const day = days.get(k);
+    day.points = Math.round((day.points + gain) * 10) / 10;
+    day.readings.push({...r, t, gain});
+    prev = r.percent_used;
+  }
+  return days;
+}
+function streaks(days, projects){
+  const active = new Set(days.keys());
+  for(const p of projects || []) if(p.updated_at) active.add(dayKey(Date.parse(p.updated_at)));
+  const today = dayKey(Date.now());
+  let cur = 0, k = active.has(today) ? today
+    : dayKey(keyToTime(today) - 86400000);
+  while(active.has(k)){ cur++; k = dayKey(keyToTime(k) - 86400000); }
+  let longest = 0, run = 0, prevK = null;
+  for(const key of [...active].sort()){
+    run = (prevK && keyToTime(key) - keyToTime(prevK) === 86400000) ? run + 1 : 1;
+    longest = Math.max(longest, run); prevK = key;
+  }
+  return {cur, longest};
+}
+const PINK = ["#2a141c","#5c1a2b","#8f1f3a","#c22647","#ff3355","#ff7a93"];
+const TEAL = ["#0f2a27","#134e4a","#0f766e","#14b8a6","#2dd4bf","#99f6e4"];
+function level(points){
+  if(points <= 0) return 0; if(points <= 2) return 1; if(points <= 5) return 2;
+  if(points <= 10) return 3; if(points <= 20) return 4; return 5;
+}
+
+function render(){
+  const u = pulse.usage, cw = u.current_week;
+  const readings = [...u.readings].sort((a,b) => Date.parse(a.at) - Date.parse(b.at));
+  const days = computeDays(readings);
+  const projects = pulse.projects || [];
+  const counts = {};
+  for(const p of projects) counts[p.status] = (counts[p.status] || 0) + 1;
+  const countLine = ["building","active","paused","complete"]
+    .filter(s => counts[s]).map(s => counts[s] + " " + s).join(" · ");
+
+  $("updatedTop").textContent = "updated " + fmtStamp(pulse.generated_at);
+  $("pulseCore").innerHTML = '<span class="live">live feed</span> · updated ' +
+    esc(fmtStamp(pulse.generated_at));
+
+  const resetT = Date.parse(cw.resets_at);
+  const diff = resetT - Date.now();
+  const cd = diff > 0
+    ? Math.floor(diff/86400000) + "d " + Math.floor(diff%86400000/3600000) + "h"
+    : "due";
+  const rp = istParts(resetT);
+  const flag = u.flag_threshold_percent ?? 70;
+  $("statCards").innerHTML = `
+    <div class="card"><div class="ico">◠</div>
+      <div class="big">${esc(cw.percent_used)}<small>%</small></div>
+      <div class="label">This week · ${esc(u.plan)} plan</div>
+      <div class="bar"><div class="fill" style="width:${Math.min(100,cw.percent_used)}%"></div>
+      <div class="flag" style="left:${flag}%"></div></div>
+      <div class="flag-note">flag line at ${flag}%</div></div>
+    <div class="card"><div class="ico">▦</div>
+      <div class="big">${esc(cw.reserve.percent_used)}<small>%</small></div>
+      <div class="label">Reserve · of ${esc(cw.reserve.total_label)} touched</div></div>
+    <div class="card"><div class="ico">◷</div>
+      <div class="big">${cd}</div>
+      <div class="label">Reset · ${DAYS[rp.dow]} ${rp.d} ${MONTHS[rp.m]} ${fmtTime(resetT)} IST</div></div>
+    <div class="card"><div class="ico">➤</div>
+      <div class="big">${projects.length}</div>
+      <div class="label">Projects tracked · ${esc(countLine)}</div></div>`;
+
+  /* contributions */
+  const yearAgo = Date.now() - 365*86400000;
+  let total = 0;
+  for(const [k, d] of days) if(keyToTime(k) >= yearAgo) total += d.points;
+  const st = streaks(days, projects);
+  $("contribStats").innerHTML = `
+    <div><div class="v">${Math.round(total)}</div><div class="l">Usage points in the past year</div></div>
+    <div class="mid"><div class="v">${st.cur} day${st.cur===1?"":"s"}</div><div class="l">Current streak</div></div>
+    <div class="right"><div class="v">${st.longest} day${st.longest===1?"":"s"}</div><div class="l">Longest streak</div></div>`;
+
+  /* heatmap: 53 week-columns, Sun top .. Sat bottom (teal row) */
+  const todayK = dayKey(Date.now());
+  const todayT = keyToTime(todayK);
+  const startT = todayT - istParts(todayT).dow*86400000 - 52*7*86400000;
+  let heatHtml = "", monthHtml = "", lastMonth = -1;
+  for(let w = 0; w < 53; w++){
+    const colT = startT + w*7*86400000;
+    const mp = istParts(colT);
+    monthHtml += "<span>" + (mp.m !== lastMonth ? MONTHS[mp.m] : "") + "</span>";
+    lastMonth = mp.m;
+    for(let r = 0; r < 7; r++){
+      const t = colT + r*86400000, k = dayKey(t), p = istParts(t);
+      if(t > todayT){ heatHtml += '<div class="cell future"></div>'; continue; }
+      const day = days.get(k), sat = p.dow === 6;
+      if(!day){
+        heatHtml += `<div class="cell unknown${sat?" sat":""}" data-day="${k}"
+          title="${fmtDay(k)} · no reading (unknown)"></div>`;
+      } else {
+        const c = (sat ? TEAL : PINK)[level(day.points)];
+        heatHtml += `<div class="cell${sat?" sat":""}${k===selectedDay?" selected":""}"
+          data-day="${k}" style="background:${c}"
+          title="${fmtDay(k)} · +${day.points} pts"></div>`;
+      }
+    }
+  }
+  $("months").innerHTML = monthHtml;
+  $("heat").innerHTML = heatHtml;
+  $("heatRange").textContent = fmtDay(dayKey(startT)) + " – " + fmtDay(todayK) +
+    " · hatched = no reading";
+  $("legend").innerHTML = '<span class="sat-key">Sat · reset 9:18 pm</span> Less ' +
+    PINK.map(c => `<span class="cell" style="background:${c}"></span>`).join("") + " More";
+  const wrap = $("heatWrap"); wrap.scrollLeft = wrap.scrollWidth;
+  document.querySelectorAll(".cell[data-day]").forEach(el =>
+    el.addEventListener("click", () => { selectedDay = el.dataset.day; render(); }));
+
+  /* mountain graph of daily points (known days only, gaps not interpolated) */
+  const pts = [...days.values()].filter(d => keyToTime(d.key) >= startT)
+    .sort((a,b) => a.key < b.key ? -1 : 1);
+  const W = 920, H = 110, maxP = Math.max(10, ...pts.map(d => d.points));
+  const X = k => (keyToTime(k) - startT) / (53*7*86400000) * W;
+  const Y = v => H - 6 - (v / maxP) * (H - 18);
+  let path = "", area = "";
+  if(pts.length){
+    path = pts.map((d,i) => (i?"L":"M") + X(d.key).toFixed(1) + " " + Y(d.points).toFixed(1)).join(" ");
+    area = path + ` L${X(pts[pts.length-1].key).toFixed(1)} ${H} L${X(pts[0].key).toFixed(1)} ${H} Z`;
+  }
+  $("mountain").setAttribute("viewBox", `0 0 ${W} ${H}`);
+  $("mountain").innerHTML = `
+    <defs><pattern id="hatch" width="6" height="6" patternTransform="rotate(45)"
+      patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="rgba(255,51,85,.10)"/>
+      <line x1="0" y1="0" x2="0" y2="6" stroke="rgba(255,51,85,.45)" stroke-width="1.4"/></pattern></defs>
+    ${area ? `<path d="${area}" fill="url(#hatch)"/><path d="${path}" fill="none"
+      stroke="#ff3355" stroke-width="2"/>` : ""}`;
+
+  renderDayDetail(days);
+  renderActivity(days);
+  renderProjects(projects);
+  renderWeekly(u.weekly_reports || []);
+}
+
+function renderDayDetail(days){
+  const box = $("dayDetail");
+  if(!selectedDay){ box.innerHTML = ""; return; }
+  const k = selectedDay, p = istParts(keyToTime(k)), sat = p.dow === 6;
+  const day = days.get(k);
+  let html = `<div class="day-detail"><h4>${fmtDay(k)}${sat ? " · weekly reset day" : ""}</h4>`;
+  if(sat) html += `<div class="reset-banner">Weekly reset at 9:18pm IST — readings after
+    that belong to the new week; this day's points count across the reset.</div>`;
+  if(!day){
+    html += `<p class="empty">No readings this day — usage unknown, never interpolated.</p></div>`;
+    box.innerHTML = html; return;
+  }
+  html += `<div class="sub">+${day.points} usage points · ${day.readings.length} reading${day.readings.length===1?"":"s"}</div>`;
+  let dividerDone = false;
+  for(const r of day.readings){
+    const rp = istParts(r.t);
+    if(sat && !dividerDone && (rp.hh > 21 || (rp.hh === 21 && rp.mm >= 18))){
+      html += `<div class="reset-divider">weekly reset — new week starts</div>`;
+      dividerDone = true;
+    }
+    html += `<div class="reading-row"><span class="time">${fmtTime(r.t)} IST</span>
+      <span class="pct">${esc(r.percent_used)}% used</span>
+      <span class="gain">+${r.gain} pts</span>
+      <span class="src">${esc(r.source || "")}</span></div>`;
+  }
+  box.innerHTML = html + "</div>";
+}
+
+function renderActivity(days){
+  const rows = [];
+  for(const d of days.values()) for(const r of d.readings) rows.push(r);
+  rows.sort((a,b) => b.t - a.t);
+  $("activity").innerHTML = rows.slice(0, 8).map(r => `
+    <div class="activity-row"><span class="when">${fmtDay(dayKey(r.t))} · ${fmtTime(r.t)}</span>
+    <span>${esc(r.percent_used)}% of weekly allowance</span>
+    <span class="gain">+${r.gain} pts</span>
+    <span class="src" style="color:var(--muted);font-size:12.5px">${esc(r.source || "")}</span></div>`
+  ).join("") || '<p class="empty">No readings yet.</p>';
+}
+
+function projectHtml(p){
+  const c = p.last_commit || {};
+  return `<div class="project"><div class="head">
+      <span class="name">${esc(p.name)}</span>
+      <span class="chip ${esc(p.status)}">${esc(p.status)}</span>
+      ${p.repo ? `<a href="https://${esc(p.repo)}" target="_blank" rel="noopener">${esc(p.repo)}</a>` : ""}
+    </div>
+    <div class="phase">${esc(p.phase || "")}</div>
+    <div class="meta">
+      ${p.next_step ? "Next: " + esc(p.next_step) + "<br>" : ""}
+      ${c.hash ? "Last commit " + esc(c.hash) + " · " + esc(c.date) +
+        (c.pushed ? " · pushed" : " · unpushed") + "<br>" : ""}
+      ${p.parked && p.parked.length ? "Parked: " + p.parked.map(esc).join("; ") : ""}
+    </div></div>`;
+}
+function renderProjects(projects){
+  const html = projects.map(projectHtml).join("") ||
+    '<p class="empty">No projects tracked yet.</p>';
+  $("projectsHome").innerHTML = html;
+  $("projectsPage").innerHTML = html;
+}
+function renderWeekly(reports){
+  if(!reports.length){ $("weeklyPanel").hidden = true; return; }
+  $("weeklyPanel").hidden = false;
+  $("weekly").innerHTML = [...reports].reverse().map(r => `
+    <div class="activity-row"><span class="when">${esc(r.week_of || r.started_at || "")}</span>
+    <span>${esc(r.final_percent ?? r.percent_used ?? "")}% final</span>
+    <span style="color:var(--muted)">${esc(r.summary || r.note || "")}</span></div>`).join("");
+}
+
+async function load(){
+  const btn = $("refreshBtn"); btn.classList.add("spin");
+  try{
+    const res = await fetch("pulse.json?t=" + Date.now(), {cache:"no-store"});
+    if(!res.ok) throw new Error("HTTP " + res.status);
+    pulse = await res.json();
+    $("errorBox").innerHTML = "";
+    if(!selectedDay) selectedDay = dayKey(Date.now());
+    render();
+  }catch(e){
+    $("errorBox").innerHTML = `<div class="error">Couldn't load pulse.json (${esc(e.message)}).
+      ${pulse ? "Showing the last loaded copy." : "Check the feed and refresh."}</div>`;
+    if(pulse) render();
+  }finally{ btn.classList.remove("spin"); }
+}
+$("refreshBtn").addEventListener("click", load);
+document.querySelectorAll(".navbtn[data-view]").forEach(b =>
+  b.addEventListener("click", () => {
+    document.querySelectorAll(".navbtn").forEach(x => x.classList.remove("active"));
+    b.classList.add("active");
+    document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+    $("view-" + b.dataset.view).classList.add("active");
+    $("pageTitle").textContent = b.textContent.trim();
+  }));
+load();
+</script>
+</body>
+</html>
