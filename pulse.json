@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T03:22:25+05:30",
+  "generated_at": "2026-12-26T03:36:58+05:30",
   "owner": {
     "muse": "Dumbledore",
     "name": "Balraj",
@@ -7,7 +7,7 @@
   },
   "projects": [
     {
-      "chat": "RyoPulse \ud83d\udc93",
+      "chat": "RyoPulse 💓",
       "description": "Tendril-style Hogwarts HQ dashboard tracking staff Muse usage and project progress. It opens on the staff roster, and each member gets their own scoped dashboard.",
       "highlights": [
         "Staff roster landing with per-member dashboards and sidebar/topbar switcher",
@@ -111,9 +111,9 @@
       "next_step": null,
       "owner": "dumbledore",
       "parked": [
-        "Stale sample confidences in deck \u2014 Balraj declined patch"
+        "Stale sample confidences in deck — Balraj declined patch"
       ],
-      "phase": "Complete \u2014 maintenance only (TR-102 external done 2026-12-22)",
+      "phase": "Complete — maintenance only (TR-102 external done 2026-12-22)",
       "repo": "github.com/BalrajSinghGidda/rx-scanner",
       "source": "MEMORY.md / rx-scanner topic file",
       "stack": "OpenCV + Tesseract + fuzzy matching + scikit-learn + Streamlit",
@@ -127,7 +127,7 @@
     {
       "id": "dumbledore",
       "name": "Dumbledore",
-      "note": "Main Muse \u2014 single-writer of the pulse core",
+      "note": "Main Muse — single-writer of the pulse core",
       "percent_used": 45,
       "readings": [
         {
@@ -189,24 +189,28 @@
       ],
       "reserve_percent_used": 0,
       "resets_at": "2026-12-26T21:18:00+05:30",
-      "role": "Coordinator \u00b7 front door",
+      "role": "Coordinator · front door",
       "updated_at": "2026-12-26T03:22:25+05:30"
     },
     {
       "id": "hermoine",
       "name": "Hermoine",
-      "note": "Pilot week \u2014 review ~2 Jan",
-      "percent_used": 1,
+      "note": "Pilot week — review ~2 Jan",
+      "percent_used": 3,
       "readings": [
         {
           "at": "2026-12-26T02:30:21+05:30",
           "percent_used": 1
+        },
+        {
+          "at": "2026-12-26T03:36:58+05:30",
+          "percent_used": 3
         }
       ],
       "reserve_percent_used": 0,
       "resets_at": "2026-12-28T14:47:00+05:30",
-      "role": "Knowledge \u00b7 reading \u00b7 study",
-      "updated_at": "2026-12-26T02:30:21+05:30"
+      "role": "Knowledge · reading · study",
+      "updated_at": "2026-12-26T03:36:58+05:30"
     }
   ],
   "usage": {
