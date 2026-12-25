@@ -12,42 +12,59 @@
 window.__PALETTES = {
   pink:  {label:"Pink", primary:"#ff3355", rgb:"255,51,85",
     scale:["#2a141c","#5c1a2b","#8f1f3a","#c22647","#ff3355","#ff7a93"],
+    primaryLight:"#e11d48", lightScale:["#ffe4e6","#fecdd3","#fda4af","#fb7185","#f43f5e","#be123c"],
+    lightVars:{"--bg":"#fff5f7","--card":"#ffffff","--card2":"#ffeef2","--sidebar":"#ffe9ee","--text":"#2b0a12","--muted":"#7a5560","--border":"#eec3cd","--track":"#f6d7de","--cell":"#fbe3e9","--unk-a":"#f7e3e8","--unk-b":"#fdf0f3","--row":"#f3d3db","--error-text":"#9f1239"},
     vars:{"--bg":"#070304","--card":"#150a0e","--card2":"#1c0d13","--sidebar":"#0a0406",
-      "--muted":"#b8a6ab","--border":"#3a1f28","--track":"#2a141c","--cell":"#241118",
+      "--text":"#ffffff","--muted":"#b8a6ab","--border":"#3a1f28","--track":"#2a141c","--cell":"#241118",
       "--unk-a":"#1d0e14","--unk-b":"#12070b","--row":"#26131b","--error-text":"#ffb3c0"}},
   teal:  {label:"Teal", primary:"#14b8a6", rgb:"20,184,166",
     scale:["#0f2a27","#134e4a","#0f766e","#0d9488","#14b8a6","#5eead4"],
+    primaryLight:"#0f766e", lightScale:["#ccfbf1","#99f6e4","#5eead4","#2dd4bf","#14b8a6","#0f766e"],
+    lightVars:{"--bg":"#f0fdfa","--card":"#ffffff","--card2":"#e0f5f1","--sidebar":"#dcf5f0","--text":"#04211d","--muted":"#4d6b66","--border":"#b7e2da","--track":"#cdeee7","--cell":"#d9f2ec","--unk-a":"#e2f2ee","--unk-b":"#effaf7","--row":"#c8e8e0","--error-text":"#115e59"},
     vars:{"--bg":"#030706","--card":"#0a1514","--card2":"#0d1c1a","--sidebar":"#040a09",
-      "--muted":"#a6bab5","--border":"#1f3a36","--track":"#142a27","--cell":"#11241f",
+      "--text":"#ffffff","--muted":"#a6bab5","--border":"#1f3a36","--track":"#142a27","--cell":"#11241f",
       "--unk-a":"#0e1d1a","--unk-b":"#071210","--row":"#132622","--error-text":"#99f6e4"}},
   violet:{label:"Violet", primary:"#8b5cf6", rgb:"139,92,246",
     scale:["#1e1430","#3b2566","#5b3a9e","#7c4dd6","#8b5cf6","#c4b5fd"],
+    primaryLight:"#7c3aed", lightScale:["#ede9fe","#ddd6fe","#c4b5fd","#a78bfa","#8b5cf6","#6d28d9"],
+    lightVars:{"--bg":"#f7f4ff","--card":"#ffffff","--card2":"#efe9fd","--sidebar":"#eae2fb","--text":"#1c0b33","--muted":"#665a80","--border":"#d5c6f2","--track":"#e3d8f8","--cell":"#e9e1fa","--unk-a":"#ece5f9","--unk-b":"#f5f1fd","--row":"#dbcdf3","--error-text":"#5b21b6"},
     vars:{"--bg":"#050309","--card":"#120a1e","--card2":"#180d28","--sidebar":"#08050f",
-      "--muted":"#b3a6c9","--border":"#2e1f4a","--track":"#20143a","--cell":"#1a1130",
+      "--text":"#ffffff","--muted":"#b3a6c9","--border":"#2e1f4a","--track":"#20143a","--cell":"#1a1130",
       "--unk-a":"#160e28","--unk-b":"#0d0718","--row":"#1e1433","--error-text":"#ddd6fe"}},
   amber: {label:"Amber", primary:"#f59e0b", rgb:"245,158,11",
     scale:["#2a1e0a","#57400f","#8a6414","#c07f0a","#f59e0b","#fcd34d"],
+    primaryLight:"#b45309", lightScale:["#fef3c7","#fde68a","#fcd34d","#fbbf24","#f59e0b","#b45309"],
+    lightVars:{"--bg":"#fffaf0","--card":"#ffffff","--card2":"#fdf0d7","--sidebar":"#fbeed3","--text":"#2b1a04","--muted":"#7d6a4a","--border":"#ecd3a3","--track":"#f5e3bb","--cell":"#fbeccb","--unk-a":"#f7ecd2","--unk-b":"#fdf6e3","--row":"#efdcb2","--error-text":"#92400e"},
     vars:{"--bg":"#070503","--card":"#171006","--card2":"#1f1508","--sidebar":"#0a0703",
-      "--muted":"#c2b096","--border":"#42301a","--track":"#2e2110","--cell":"#261a0c",
+      "--text":"#ffffff","--muted":"#c2b096","--border":"#42301a","--track":"#2e2110","--cell":"#261a0c",
       "--unk-a":"#201608","--unk-b":"#140d05","--row":"#2a1e0f","--error-text":"#fde68a"}}
 };
 (function(){
-  var theme="pink", accent="match", style="tendril";
+  var theme="pink", accent="match", style="tendril", mode="dark";
   try{
     theme=localStorage.getItem("ryopulse-theme")||"pink";
     accent=localStorage.getItem("ryopulse-accent")||"match";
     style=localStorage.getItem("ryopulse-style")||"tendril";
+    mode=localStorage.getItem("ryopulse-mode")||"dark";
   }catch(e){}
   if(!window.__PALETTES[theme]) theme="pink";
   var eff = (accent==="match"||!window.__PALETTES[accent]) ? theme : accent;
   var root=document.documentElement;
-  var vars=window.__PALETTES[theme].vars;
+  if(mode!=="light"&&mode!=="system") mode="dark";
+  var resolved = mode==="system"
+    ? (window.matchMedia && matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")
+    : mode;
+  window.__MODE=mode; window.__RESOLVED_MODE=resolved;
+  root.dataset.mode=resolved; root.style.colorScheme=resolved;
+  var pal=window.__PALETTES[theme];
+  var vars=resolved==="light" ? pal.lightVars : pal.vars;
   for(var k in vars) root.style.setProperty(k,vars[k]);
-  root.style.setProperty("--primary",window.__PALETTES[eff].primary);
+  root.style.setProperty("--primary",resolved==="light"
+    ? window.__PALETTES[eff].primaryLight : window.__PALETTES[eff].primary);
   /* Saturday reset column: teal normally; pink when effective accent is teal,
      so it always contrasts with the weekday scale. */
   var sat = eff==="teal" ? window.__PALETTES.pink : window.__PALETTES.teal;
-  root.style.setProperty("--sat", eff==="teal" ? "#ff3355" : "#2dd4bf");
+  root.style.setProperty("--sat", eff==="teal" ? (resolved==="light"?"#e11d48":"#ff3355") : (resolved==="light"?"#0f766e":"#2dd4bf"));
   root.style.setProperty("--sat-rgb", sat.rgb);
   if(style==="lithic") document.addEventListener("DOMContentLoaded",function(){
     document.body.classList.add("lithic"); });
@@ -132,12 +149,12 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 .heat{display:grid;grid-template-rows:repeat(7,auto);grid-auto-flow:column;
   grid-auto-columns:1fr;gap:3px}
 .cell{border-radius:3px;background:var(--cell);cursor:pointer;border:1px solid transparent;aspect-ratio:1/1;width:100%}
-.cell:hover{border-color:#fff}
+.cell:hover{border-color:var(--text)}
 .cell.future{background:transparent;cursor:default}
 .cell.future:hover{border-color:transparent}
 .cell.unknown{background:repeating-linear-gradient(45deg,var(--unk-a) 0 3px,var(--unk-b) 3px 6px)}
 .cell.sat.unknown{box-shadow:inset 0 0 0 1px rgba(var(--sat-rgb),.55)}
-.cell.selected{border-color:#fff;box-shadow:0 0 0 1px #fff}
+.cell.selected{border-color:var(--text);box-shadow:0 0 0 1px var(--text)}
 .heat-foot{display:flex;justify-content:space-between;align-items:center;gap:14px;
   color:var(--muted);font-size:12.5px;margin-top:10px;flex-wrap:wrap}
 .legend{display:flex;align-items:center;gap:4px}
@@ -352,6 +369,15 @@ body.lithic .card,body.lithic .panel{background:var(--bg)}
           <div class="swatches" id="accentSwatches"></div>
         </div>
         <div class="set-group">
+          <h4>Appearance</h4>
+          <p class="hint">Dark, light, or follow your system. Saved on this device.</p>
+          <div class="seg" id="modeSeg">
+            <button data-mode="dark">Dark</button>
+            <button data-mode="light">Light</button>
+            <button data-mode="system">System</button>
+          </div>
+        </div>
+        <div class="set-group">
           <h4>Style</h4>
           <p class="hint">Tendril: chamfered cards. Lithic: sharp corners, mono type, flat hard outlines. Saved on this device.</p>
           <div class="seg" id="styleSeg">
@@ -435,27 +461,39 @@ function streaks(days, projects){
   return {cur, longest};
 }
 const PALETTES = window.__PALETTES;
-let themeName = "pink", accentName = "match", styleName = "tendril";
+let themeName = "pink", accentName = "match", styleName = "tendril", modeName = "dark";
 try{
   themeName = localStorage.getItem("ryopulse-theme") || "pink";
   accentName = localStorage.getItem("ryopulse-accent") || "match";
   styleName = localStorage.getItem("ryopulse-style") || "tendril";
+  modeName = localStorage.getItem("ryopulse-mode") || "dark";
 }catch(e){}
 if(!PALETTES[themeName]) themeName = "pink";
 if(accentName !== "match" && !PALETTES[accentName]) accentName = "match";
 if(styleName !== "lithic") styleName = "tendril";
+if(!["dark","light","system"].includes(modeName)) modeName = "dark";
+const modeQuery = window.matchMedia("(prefers-color-scheme: light)");
+const resolvedMode = () => modeName === "system" ? (modeQuery.matches ? "light" : "dark") : modeName;
 const effectiveAccent = () => accentName === "match" ? themeName : accentName;
 const accent = () => PALETTES[effectiveAccent()];
+const scaleOf = pal => resolvedMode() === "light" ? pal.lightScale : pal.scale;
 /* Saturday scale: teal, unless effective accent is teal -> pink, so the
    reset column always contrasts with weekdays. */
 const satScale = () => effectiveAccent() === "teal"
-  ? PALETTES.pink.scale : ["#0f2a27","#134e4a","#0f766e","#14b8a6","#2dd4bf","#99f6e4"];
+  ? scaleOf(PALETTES.pink)
+  : (resolvedMode() === "light"
+      ? ["#ccfbf1","#99f6e4","#5eead4","#2dd4bf","#14b8a6","#0f766e"]
+      : ["#0f2a27","#134e4a","#0f766e","#14b8a6","#2dd4bf","#99f6e4"]);
 function applySettings(){
   const root = document.documentElement;
-  for(const [k,v] of Object.entries(PALETTES[themeName].vars))
+  const rm = resolvedMode();
+  root.dataset.mode = rm; root.style.colorScheme = rm;
+  for(const [k,v] of Object.entries(rm === "light" ? PALETTES[themeName].lightVars : PALETTES[themeName].vars))
     root.style.setProperty(k, v);
-  root.style.setProperty("--primary", accent().primary);
-  root.style.setProperty("--sat", effectiveAccent() === "teal" ? "#ff3355" : "#2dd4bf");
+  root.style.setProperty("--primary", rm === "light" ? accent().primaryLight : accent().primary);
+  root.style.setProperty("--sat", effectiveAccent() === "teal"
+    ? (rm === "light" ? "#e11d48" : "#ff3355")
+    : (rm === "light" ? "#0f766e" : "#2dd4bf"));
   root.style.setProperty("--sat-rgb",
     (effectiveAccent() === "teal" ? PALETTES.pink : PALETTES.teal).rgb);
   document.body.classList.toggle("lithic", styleName === "lithic");
@@ -465,6 +503,13 @@ function applySettings(){
     b.classList.toggle("active", b.dataset.accent === accentName));
   document.querySelectorAll("#styleSeg button").forEach(b =>
     b.classList.toggle("active", b.dataset.style === styleName));
+  document.querySelectorAll("#modeSeg button").forEach(b =>
+    b.classList.toggle("active", b.dataset.mode === modeName));
+  document.querySelectorAll("#themeSwatches .swatch").forEach(b => {
+    const pal = PALETTES[b.dataset.theme], dot = b.querySelector(".dotc");
+    if(dot) dot.style.background = "conic-gradient(" + pal.primary + " 0 50%, " +
+      (rm === "light" ? pal.lightVars["--card"] : pal.vars["--card"]) + " 50% 100%)";
+  });
 }
 function renderSettings(){
   $("themeSwatches").innerHTML = Object.entries(PALETTES).map(([name, t]) =>
@@ -494,6 +539,15 @@ function renderSettings(){
       try{ localStorage.setItem("ryopulse-style", styleName); }catch(e){}
       applySettings();
     }));
+  document.querySelectorAll("#modeSeg button").forEach(b =>
+    b.addEventListener("click", () => {
+      modeName = b.dataset.mode;
+      try{ localStorage.setItem("ryopulse-mode", modeName); }catch(e){}
+      applySettings(); if(pulse) render();
+    }));
+  if(modeQuery.addEventListener) modeQuery.addEventListener("change", () => {
+    if(modeName === "system"){ applySettings(); if(pulse) render(); }
+  });
   $("settingsRefresh").addEventListener("click", load);
   applySettings();
 }
@@ -579,7 +633,7 @@ function render(){
         heatHtml += `<div class="cell unknown${sat?" sat":""}" data-day="${k}"
           title="${fmtDay(k)} · no reading (unknown)"></div>`;
       } else {
-        const c = (sat ? satScale() : accent().scale)[level(day.points)];
+        const c = (sat ? satScale() : scaleOf(accent()))[level(day.points)];
         heatHtml += `<div class="cell${sat?" sat":""}${k===selectedDay?" selected":""}"
           data-day="${k}" style="background:${c}"
           title="${fmtDay(k)} · +${day.points} pts"></div>`;
@@ -591,7 +645,7 @@ function render(){
   $("heatRange").textContent = fmtDay(dayKey(startT)) + " – " + fmtDay(todayK) +
     " · hatched = no reading";
   $("legend").innerHTML = '<span class="sat-key">Sat · reset 9:18 pm</span> Less ' +
-    accent().scale.map(c => `<span class="cell" style="background:${c}"></span>`).join("") + " More";
+    scaleOf(accent()).map(c => `<span class="cell" style="background:${c}"></span>`).join("") + " More";
   const wrap = $("heatWrap"); wrap.scrollLeft = wrap.scrollWidth;
   document.querySelectorAll(".cell[data-day]").forEach(el =>
     el.addEventListener("click", () => { selectedDay = el.dataset.day; render(); }));
