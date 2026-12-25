@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RyoPulse — Balraj + Hogwarts HQ</title>
+<title>RyoPulse — Hogwarts HQ</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#070304">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -52,6 +52,21 @@ window.__PALETTES = {
     accent=localStorage.getItem("ryopulse-accent")||"match";
     style=localStorage.getItem("ryopulse-style")||"tendril";
     mode=localStorage.getItem("ryopulse-mode")||"dark";
+    /* Per-member theming: pick the scope for this URL before paint.
+       #member/<id> -> that member; landing/projects/check-ins/settings
+       (direct load) -> main interface. Missing scope inherits unified. */
+    if(localStorage.getItem("ryopulse-per-member")==="1"){
+      var scopes=JSON.parse(localStorage.getItem("ryopulse-scopes")||"{}");
+      var hash=(location.hash||"").replace(/^#\/?/,"");
+      var scopeId=hash.indexOf("member/")===0 ? hash.slice(7) : "main";
+      var cfg=scopes && scopes[scopeId];
+      if(cfg){
+        if(window.__PALETTES[cfg.theme]) theme=cfg.theme;
+        if(cfg.accent==="match"||window.__PALETTES[cfg.accent]) accent=cfg.accent;
+        if(cfg.style==="lithic"||cfg.style==="tendril") style=cfg.style;
+        if(cfg.mode==="dark"||cfg.mode==="light"||cfg.mode==="system") mode=cfg.mode;
+      }
+    }
   }catch(e){}
   if(!window.__PALETTES[theme]) theme="pink";
   var eff = (accent==="match"||!window.__PALETTES[accent]) ? theme : accent;
@@ -244,6 +259,30 @@ body.lithic .staff-avatar{border-radius:0}
 .seg{display:inline-flex;border:1px solid var(--border);background:var(--card2)}
 .seg button{padding:9px 20px;color:var(--muted);font-weight:600;font-size:14px}
 .seg button.active{background:var(--primary);color:#fff}
+.toggle-row{display:flex;align-items:center;gap:16px}
+.toggle-row .hint{margin:0}
+.switch{--c:8px;--edge:var(--border);--fill:var(--card2);
+  width:58px;height:32px;flex:0 0 auto;position:relative}
+.switch .knob{position:absolute;top:5px;left:6px;width:20px;height:20px;z-index:1;
+  background:var(--muted);clip-path:polygon(5px 0,100% 0,100% calc(100% - 5px),
+    calc(100% - 5px) 100%,0 100%,0 5px);transition:left .18s ease,background .18s ease}
+.switch[aria-checked="true"]{--edge:var(--primary)}
+.switch[aria-checked="true"] .knob{left:31px;background:var(--primary)}
+body.lithic .switch .knob{clip-path:none;border-radius:0}
+.scope-picker{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px}
+.scope-btn{--c:8px;--edge:var(--border);--fill:var(--card2);
+  padding:9px 18px;color:var(--muted);font-weight:600;font-size:14px}
+.scope-btn:hover{--edge:var(--muted);color:var(--text)}
+.scope-btn.active{--edge:var(--primary);color:var(--text)}
+.scope-btn.active::before{inset:2px}
+.editing-label{font-weight:700;font-size:14px;margin:18px 0 10px}
+.editing-label span{color:var(--primary)}
+body,.sidebar,.card,.panel,.navbtn,.member-btn,.member-pill,.swatch,.seg button,.btn,.scope-btn{
+  transition:background-color .25s ease,color .25s ease,border-color .25s ease}
+.staff-card{transition:transform .15s ease,background-color .25s ease,color .25s ease}
+@media(prefers-reduced-motion:reduce){
+  body,.sidebar,.card,.panel,.navbtn,.member-btn,.member-pill,.swatch,.seg button,
+  .btn,.scope-btn,.staff-card,.switch .knob{transition:none}}
 .core-rows{font-size:14px}
 .core-row{display:flex;gap:16px;padding:8px 0;border-top:1px solid var(--row);flex-wrap:wrap}
 .core-row:first-of-type{border-top:none}
@@ -259,14 +298,15 @@ body.lithic .staff-avatar{border-radius:0}
    inset 1px with same clip paints the fill, leaving a 1px highlighted
    border along every edge including the diagonals (clip-path alone eats
    the CSS border). --c = cut size, --edge = border colour, --fill = bg. */
-.card,.panel,.pulse-core,.day-detail,.swatch,.btn,.seg,.error,.reset-banner{
+.card,.panel,.pulse-core,.day-detail,.swatch,.btn,.seg,.error,.reset-banner,.switch,.scope-btn{
   --c:var(--cut); --edge:var(--border); --fill:var(--card);
   position:relative;z-index:0;border:none;background:var(--edge);
   clip-path:polygon(var(--c) 0,calc(100% - var(--c)) 0,100% var(--c),
     100% calc(100% - var(--c)),calc(100% - var(--c)) 100%,var(--c) 100%,
     0 calc(100% - var(--c)),0 var(--c))}
 .card::before,.panel::before,.pulse-core::before,.day-detail::before,
-.swatch::before,.btn::before,.seg::before,.error::before,.reset-banner::before{
+.swatch::before,.btn::before,.seg::before,.error::before,.reset-banner::before,
+.switch::before,.scope-btn::before{
   content:"";position:absolute;inset:1px;z-index:-1;background:var(--fill);
   clip-path:polygon(var(--c) 0,calc(100% - var(--c)) 0,100% var(--c),
     100% calc(100% - var(--c)),calc(100% - var(--c)) 100%,var(--c) 100%,
@@ -286,17 +326,20 @@ body.lithic .staff-avatar{border-radius:0}
 body.lithic{--cut:0px;font-family:ui-monospace,"JetBrains Mono",Menlo,Consolas,monospace}
 body.lithic .card,body.lithic .panel,body.lithic .pulse-core,body.lithic .day-detail,
 body.lithic .swatch,body.lithic .btn,body.lithic .seg,body.lithic .error,
-body.lithic .reset-banner{clip-path:none;border-radius:0;border:2px solid var(--border)}
+body.lithic .reset-banner,body.lithic .switch,body.lithic .scope-btn{clip-path:none;border-radius:0;border:2px solid var(--border)}
 body.lithic .card::before,body.lithic .panel::before,body.lithic .pulse-core::before,
 body.lithic .day-detail::before,body.lithic .swatch::before,body.lithic .btn::before,
-body.lithic .seg::before,body.lithic .error::before,body.lithic .reset-banner::before{display:none}
+body.lithic .seg::before,body.lithic .error::before,body.lithic .reset-banner::before,
+body.lithic .switch::before,body.lithic .scope-btn::before{display:none}
 body.lithic .pulse-core,body.lithic .day-detail,body.lithic .swatch,
-body.lithic .seg,body.lithic .btn.ghost,body.lithic .reset-banner{background:var(--card2)}
+body.lithic .seg,body.lithic .btn.ghost,body.lithic .reset-banner,
+body.lithic .switch,body.lithic .scope-btn{background:var(--card2)}
 body.lithic .btn{background:var(--primary)}
 body.lithic .btn.ghost{background:var(--card2)}
 body.lithic .error{background:var(--bg);border-color:var(--primary)}
 body.lithic .reset-banner{border-color:rgba(var(--sat-rgb),.55)}
 body.lithic .swatch.active{border-color:var(--primary)}
+body.lithic .switch[aria-checked="true"],body.lithic .scope-btn.active{border-color:var(--primary)}
 body.lithic .navbtn,body.lithic .cell,body.lithic .chip,body.lithic .bar,
 body.lithic .bar .fill,body.lithic .reset-banner,body.lithic .error{border-radius:0}
 body.lithic .avatar,body.lithic .swatch .dotc{border-radius:0}
@@ -347,7 +390,7 @@ body.lithic .staff-card{background:var(--card2)}
     <button class="navbtn" data-view="settings" style="margin-top:10px"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg></span>Settings</button>
     <div class="side-foot">
       <div class="avatar"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 20.7C6.4 16.9 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.3.9 4.4 2.4C13.1 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7-9 10.8z"/></svg></div>
-      <div><div class="n">Balraj + Hogwarts</div>
+      <div><div class="n">Hogwarts</div>
       <div class="s"><span class="dot">●</span> synced core</div></div>
     </div>
   </aside>
@@ -360,8 +403,8 @@ body.lithic .staff-card{background:var(--card2)}
     <section class="view active" id="view-staff">
       <div class="profile">
         <div class="avatar"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 20.7C6.4 16.9 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.3.9 4.4 2.4C13.1 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7-9 10.8z"/></svg></div>
-        <div><h1>Balraj + Hogwarts</h1>
-        <div class="handle">@balraj+hogwarts · HQ dashboard</div></div>
+        <div><h1>Hogwarts</h1>
+        <div class="handle">@hogwarts · HQ dashboard</div></div>
       </div>
       <div class="summary-strip" id="staffSummary"></div>
       <div class="panel" id="staffPanel">
@@ -373,8 +416,8 @@ body.lithic .staff-card{background:var(--card2)}
     <section class="view" id="view-home">
       <div class="profile">
         <div class="avatar" id="memberAvatar"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 20.7C6.4 16.9 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.3.9 4.4 2.4C13.1 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7-9 10.8z"/></svg></div>
-        <div><h1 id="memberTitle">Balraj + Dumbledore</h1>
-        <div class="handle" id="memberHandle">@balraj+dumbledore · HQ dashboard</div></div>
+        <div><h1 id="memberTitle">Dumbledore</h1>
+        <div class="handle" id="memberHandle">@dumbledore · HQ dashboard</div></div>
       </div>
       <div class="cards" id="statCards"></div>
 
@@ -414,6 +457,21 @@ body.lithic .staff-card{background:var(--card2)}
 
     <section class="view" id="view-settings">
       <div class="panel"><h3>Settings</h3>
+        <div class="set-group">
+          <h4>Theme per member</h4>
+          <div class="toggle-row">
+            <button class="switch" id="perMemberToggle" role="switch" aria-checked="false"
+              aria-label="Theme per member"><span class="knob"></span></button>
+            <p class="hint">Off: one unified look everywhere, exactly as now.
+              On: the main interface and each member keep their own theme, accent,
+              appearance and style. Turning it off returns to the Main interface
+              look; per-member choices are kept for when you turn it back on.</p>
+          </div>
+          <div id="scopePickerWrap" hidden>
+            <p class="editing-label" id="editingScopeLabel">Editing: <span>Main interface</span></p>
+            <div class="scope-picker" id="scopePicker"></div>
+          </div>
+        </div>
         <div class="set-group">
           <h4>Theme</h4>
           <p class="hint">Full palette: background, cards, borders and text tint. Saved on this device.</p>
@@ -537,17 +595,131 @@ function streaks(days, projects){
   return {cur, longest};
 }
 const PALETTES = window.__PALETTES;
-let themeName = "pink", accentName = "match", styleName = "tendril", modeName = "dark";
+/* Theming state. unified = the one-look-everywhere config (legacy keys).
+   perMember on: scopes = {main:{...}, <memberId>:{...}} in ryopulse-scopes;
+   a missing scope inherits unified. themeName/accentName/styleName/modeName
+   always hold the APPLIED config (active scope, or the scope being edited
+   as a preview while in Settings). */
+let unified = {theme:"pink", accent:"match", style:"tendril", mode:"dark"};
+let perMember = false, scopes = {};
+let activeScope = "main", editingScope = "main";
 try{
-  themeName = localStorage.getItem("ryopulse-theme") || "pink";
-  accentName = localStorage.getItem("ryopulse-accent") || "match";
-  styleName = localStorage.getItem("ryopulse-style") || "tendril";
-  modeName = localStorage.getItem("ryopulse-mode") || "dark";
+  unified.theme = localStorage.getItem("ryopulse-theme") || "pink";
+  unified.accent = localStorage.getItem("ryopulse-accent") || "match";
+  unified.style = localStorage.getItem("ryopulse-style") || "tendril";
+  unified.mode = localStorage.getItem("ryopulse-mode") || "dark";
+  perMember = localStorage.getItem("ryopulse-per-member") === "1";
+  scopes = JSON.parse(localStorage.getItem("ryopulse-scopes") || "{}") || {};
 }catch(e){}
-if(!PALETTES[themeName]) themeName = "pink";
-if(accentName !== "match" && !PALETTES[accentName]) accentName = "match";
-if(styleName !== "lithic") styleName = "tendril";
-if(!["dark","light","system"].includes(modeName)) modeName = "dark";
+if(typeof scopes !== "object" || Array.isArray(scopes)) scopes = {};
+function sanitizeConfig(cfg, fallback){
+  const c = (cfg && typeof cfg === "object") ? cfg : {};
+  return {
+    theme: PALETTES[c.theme] ? c.theme : fallback.theme,
+    accent: (c.accent === "match" || PALETTES[c.accent]) ? c.accent : fallback.accent,
+    style: c.style === "lithic" ? "lithic" : (c.style === "tendril" ? "tendril" : fallback.style),
+    mode: ["dark","light","system"].includes(c.mode) ? c.mode : fallback.mode
+  };
+}
+unified = sanitizeConfig(unified, {theme:"pink", accent:"match", style:"tendril", mode:"dark"});
+const configForScope = id => perMember ? sanitizeConfig(scopes[id], unified) : {...unified};
+const scopeLabel = id => id === "main" ? "Main interface"
+  : ((pulse ? staffList().find(m => m.id === id) : null) || {}).name
+    || id[0].toUpperCase() + id.slice(1);
+let themeName, accentName, styleName, modeName;
+function setApplied(cfg){
+  themeName = cfg.theme; accentName = cfg.accent;
+  styleName = cfg.style; modeName = cfg.mode;
+}
+{ /* initial applied scope mirrors the head script (hash -> member/main) */
+  const h = (location.hash || "").replace(/^#\/?/, "");
+  activeScope = h.startsWith("member/") ? (h.slice(7) || "main") : "main";
+  editingScope = activeScope;
+  setApplied(configForScope(activeScope));
+}
+function saveScopes(){
+  try{ localStorage.setItem("ryopulse-scopes", JSON.stringify(scopes)); }catch(e){}
+}
+function saveUnified(){
+  try{
+    localStorage.setItem("ryopulse-theme", unified.theme);
+    localStorage.setItem("ryopulse-accent", unified.accent);
+    localStorage.setItem("ryopulse-style", unified.style);
+    localStorage.setItem("ryopulse-mode", unified.mode);
+  }catch(e){}
+}
+/* One settings change, routed to the editing scope (or unified when off). */
+function updateSetting(key, value, rerender){
+  if(perMember){
+    scopes[editingScope] = {...configForScope(editingScope), [key]:value};
+    saveScopes();
+    if(editingScope === "main"){ unified = {...scopes.main}; saveUnified(); }
+    setApplied(scopes[editingScope]);
+  }else{
+    unified = {...unified, [key]:value};
+    saveUnified();
+    setApplied(unified);
+  }
+  applySettings();
+  if(rerender && pulse) render();
+}
+function setPerMember(on){
+  if(on){
+    perMember = true;
+    const ids = ["main", ...(pulse ? staffList().map(m => m.id)
+                                   : ["dumbledore", "hermoine"])];
+    for(const id of ids)
+      if(!scopes[id]) scopes[id] = {...unified}; /* seed: nothing jumps */
+    saveScopes();
+    editingScope = activeScope;
+    setApplied(configForScope(activeScope));
+  }else{
+    unified = sanitizeConfig(scopes.main, unified); /* unified = main scope */
+    perMember = false;
+    saveUnified(); /* scopes stay stored for re-enable */
+    setApplied(unified);
+  }
+  try{ localStorage.setItem("ryopulse-per-member", on ? "1" : "0"); }catch(e){}
+  applySettings(); renderScopeControls();
+  if(pulse) render();
+}
+function renderScopeControls(){
+  const t = $("perMemberToggle");
+  if(t) t.setAttribute("aria-checked", perMember ? "true" : "false");
+  const wrap = $("scopePickerWrap");
+  if(!wrap) return;
+  wrap.hidden = !perMember;
+  if(!perMember) return;
+  $("editingScopeLabel").innerHTML = "Editing: <span>" + esc(scopeLabel(editingScope)) + "</span>";
+  const ids = ["main", ...(pulse ? staffList().map(m => m.id)
+                                 : ["dumbledore", "hermoine"])];
+  $("scopePicker").innerHTML = [...new Set(ids)].map(id =>
+    `<button class="scope-btn${id === editingScope ? " active" : ""}" data-scope="${esc(id)}">${esc(scopeLabel(id))}</button>`).join("");
+  document.querySelectorAll("#scopePicker .scope-btn").forEach(b =>
+    b.addEventListener("click", () => {
+      editingScope = b.dataset.scope;
+      setApplied(configForScope(editingScope)); /* preview while in Settings */
+      applySettings(); renderScopeControls();
+      if(pulse) render();
+    }));
+}
+/* Which scope a route wears: member page -> that member; Settings reached
+   from a member -> that member; everything else -> main interface. */
+function scopeForRoute(r){
+  if(r.page === "member") return r.member || "main";
+  if(r.page === "settings" && r.member) return r.member;
+  return "main";
+}
+function applyScopeForRoute(prevPage){
+  activeScope = scopeForRoute(route);
+  if(route.page === "settings"){
+    if(prevPage !== "settings") editingScope = activeScope;
+    setApplied(configForScope(editingScope));
+  }else{
+    setApplied(configForScope(activeScope));
+  }
+  applySettings(); renderScopeControls();
+}
 const modeQuery = window.matchMedia("(prefers-color-scheme: light)");
 const resolvedMode = () => modeName === "system" ? (modeQuery.matches ? "light" : "dark") : modeName;
 const effectiveAccent = () => accentName === "match" ? themeName : accentName;
@@ -592,11 +764,7 @@ function renderSettings(){
     `<button class="swatch" data-theme="${name}">
        <span class="dotc" style="background:conic-gradient(${t.primary} 0 50%, ${t.vars["--card"]} 50% 100%);border:1px solid ${t.vars["--border"]}"></span>${t.label}</button>`).join("");
   document.querySelectorAll("#themeSwatches .swatch").forEach(b =>
-    b.addEventListener("click", () => {
-      themeName = b.dataset.theme;
-      try{ localStorage.setItem("ryopulse-theme", themeName); }catch(e){}
-      applySettings(); if(pulse) render();
-    }));
+    b.addEventListener("click", () => updateSetting("theme", b.dataset.theme, true)));
   $("accentSwatches").innerHTML =
     `<button class="swatch" data-accent="match">
        <span class="dotc" style="background:conic-gradient(#ff3355 0 25%,#14b8a6 25% 50%,#8b5cf6 50% 75%,#f59e0b 75% 100%)"></span>Match theme</button>` +
@@ -604,28 +772,19 @@ function renderSettings(){
     `<button class="swatch" data-accent="${name}">
        <span class="dotc" style="background:${a.primary}"></span>${a.label}</button>`).join("");
   document.querySelectorAll("#accentSwatches .swatch").forEach(b =>
-    b.addEventListener("click", () => {
-      accentName = b.dataset.accent;
-      try{ localStorage.setItem("ryopulse-accent", accentName); }catch(e){}
-      applySettings(); if(pulse) render();
-    }));
+    b.addEventListener("click", () => updateSetting("accent", b.dataset.accent, true)));
   document.querySelectorAll("#styleSeg button").forEach(b =>
-    b.addEventListener("click", () => {
-      styleName = b.dataset.style;
-      try{ localStorage.setItem("ryopulse-style", styleName); }catch(e){}
-      applySettings();
-    }));
+    b.addEventListener("click", () => updateSetting("style", b.dataset.style, false)));
   document.querySelectorAll("#modeSeg button").forEach(b =>
-    b.addEventListener("click", () => {
-      modeName = b.dataset.mode;
-      try{ localStorage.setItem("ryopulse-mode", modeName); }catch(e){}
-      applySettings(); if(pulse) render();
-    }));
+    b.addEventListener("click", () => updateSetting("mode", b.dataset.mode, true)));
+  /* modeName is the applied scope's mode, so this respects the active
+     scope (or the Settings preview scope) automatically. */
   if(modeQuery.addEventListener) modeQuery.addEventListener("change", () => {
     if(modeName === "system"){ applySettings(); if(pulse) render(); }
   });
+  $("perMemberToggle").addEventListener("click", () => setPerMember(!perMember));
   $("settingsRefresh").addEventListener("click", load);
-  applySettings();
+  applySettings(); renderScopeControls();
 }
 function renderCore(){
   const rows = [
@@ -723,8 +882,8 @@ function render(){
   const flag = u.flag_threshold_percent ?? 70;
   const mPct = memberPercent(member);
   const mReserve = isMain ? cw.reserve.percent_used : member.reserve_percent_used;
-  $("memberTitle").textContent = "Balraj + " + member.name;
-  $("memberHandle").textContent = "@balraj+" + member.id + " · " + (member.role || "HQ dashboard");
+  $("memberTitle").textContent = member.name;
+  $("memberHandle").textContent = "@" + member.id + " · HQ dashboard";
   $("statCards").innerHTML = `
     <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15a8 8 0 1 1 16 0"/><path d="M12 15l4.5-4.5"/><path d="M3 19h18"/></svg></div>
       <div class="big">${mPct===null||mPct===undefined?"—":esc(mPct)+"<small>%</small>"}</div>
@@ -745,6 +904,7 @@ function render(){
 
   renderStaff(flag);
   renderSwitcher();
+  renderScopeControls();
 
   /* contributions */
   const yearAgo = Date.now() - 365*86400000;
@@ -913,12 +1073,14 @@ $("refreshBtn").addEventListener("click", load);
 function parseRoute(){
   const h = location.hash.replace(/^#\/?/, "");
   if(h.startsWith("member/")) return {page:"member", member:h.slice(7) || "dumbledore"};
-  if(["projects","checkins","settings"].includes(h)) return {page:h, member:route.member};
+  if(h === "settings") return {page:h, member:route.member};
+  if(["projects","checkins"].includes(h)) return {page:h, member:null};
   return {page:"staff", member:null};
 }
 function applyRoute(){
-  const prevMember = route.member;
+  const prevMember = route.member, prevPage = route.page;
   route = parseRoute();
+  applyScopeForRoute(prevPage);
   if(route.page === "member" && route.member !== prevMember)
     selectedDay = dayKey(Date.now());
   const viewId = route.page === "staff" ? "view-staff"
