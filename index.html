@@ -126,6 +126,38 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 .project .meta{color:var(--muted);font-size:13px;margin-top:5px;line-height:1.6}
 .view{display:none}.view.active{display:block}
 .error{border:1px solid var(--primary);color:#ffb3c0;border-radius:10px;padding:14px 16px;margin-bottom:16px;font-size:14px}
+
+/* ---------- settings ---------- */
+.set-group{margin-bottom:26px}.set-group:last-child{margin-bottom:0}
+.set-group h4{font-size:15px;font-weight:700;margin-bottom:4px}
+.set-group .hint{color:var(--muted);font-size:13px;margin-bottom:12px;line-height:1.5}
+.swatches{display:flex;gap:12px;flex-wrap:wrap}
+.swatch{display:flex;flex-direction:column;align-items:center;gap:7px;padding:12px 16px;
+  border:1px solid var(--border);background:var(--card2);color:var(--muted);font-size:13px;font-weight:600;
+  clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
+.swatch .dotc{width:30px;height:30px;border-radius:50%}
+.swatch:hover{color:var(--text)}
+.swatch.active{color:var(--text);border-color:var(--primary);box-shadow:inset 0 0 0 1px var(--primary)}
+.seg{display:inline-flex;border:1px solid var(--border);background:var(--card2)}
+.seg button{padding:9px 20px;color:var(--muted);font-weight:600;font-size:14px}
+.seg button.active{background:var(--primary);color:#fff}
+.core-rows{font-size:14px}
+.core-row{display:flex;gap:16px;padding:8px 0;border-top:1px solid #26131b;flex-wrap:wrap}
+.core-row:first-of-type{border-top:none}
+.core-row .k{color:var(--muted);min-width:130px}
+.core-row .v{font-family:ui-monospace,Menlo,monospace;font-size:13.5px;word-break:break-all}
+.btn{display:inline-block;padding:9px 18px;background:var(--primary);color:#fff;font-weight:700;
+  font-size:14px;margin-top:14px;margin-right:10px;
+  clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)}
+.btn.ghost{background:var(--card2);color:var(--text);border:1px solid var(--border)}
+/* ---------- lithic style ---------- */
+body.lithic{--cut:0px;font-family:ui-monospace,"JetBrains Mono",Menlo,Consolas,monospace}
+body.lithic .card,body.lithic .panel,body.lithic .pulse-core,body.lithic .day-detail,
+body.lithic .swatch,body.lithic .btn{clip-path:none;border-radius:0;border:2px solid var(--border)}
+body.lithic .navbtn,body.lithic .cell,body.lithic .chip,body.lithic .bar,
+body.lithic .bar .fill,body.lithic .reset-banner,body.lithic .error{border-radius:0}
+body.lithic .avatar,body.lithic .swatch .dotc{border-radius:0}
+body.lithic .card,body.lithic .panel{background:var(--bg)}
 @media(max-width:900px){.cards{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:760px){
   .layout{flex-direction:column}
@@ -211,9 +243,26 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 
     <section class="view" id="view-settings">
       <div class="panel"><h3>Settings</h3>
-        <p class="empty" id="settingsBody">Theme: Tendril dark plum (fixed on this standalone page).
-        Data source: <b>pulse.json</b> beside this page, fetched fresh on open and on refresh.
-        Readings every 2 hours, 8am–12am IST; Saturday column marks the 9:18pm weekly reset.</p>
+        <div class="set-group">
+          <h4>Accent</h4>
+          <p class="hint">Recolours the avatar, progress bar, gains and heatmap scale. Saved on this device.</p>
+          <div class="swatches" id="accentSwatches"></div>
+        </div>
+        <div class="set-group">
+          <h4>Style</h4>
+          <p class="hint">Tendril: chamfered cards. Lithic: sharp corners, mono type, flat hard outlines. Saved on this device.</p>
+          <div class="seg" id="styleSeg">
+            <button data-style="tendril">Tendril</button>
+            <button data-style="lithic">Lithic</button>
+          </div>
+        </div>
+        <div class="set-group">
+          <h4>Data core</h4>
+          <p class="hint">Readings every 2 hours, 8am–12am IST; Saturday column marks the 9:18pm weekly reset.</p>
+          <div class="core-rows" id="coreRows"></div>
+          <button class="btn" id="settingsRefresh">Refresh data</button>
+          <a class="btn ghost" href="https://github.com/BalrajSinghGidda/ryopulse" target="_blank" rel="noopener">GitHub repo</a>
+        </div>
       </div>
     </section>
   </main>
@@ -282,7 +331,62 @@ function streaks(days, projects){
   }
   return {cur, longest};
 }
-const PINK = ["#2a141c","#5c1a2b","#8f1f3a","#c22647","#ff3355","#ff7a93"];
+const ACCENTS = {
+  pink:   {label:"Pink",   primary:"#ff3355", rgb:"255,51,85",
+           scale:["#2a141c","#5c1a2b","#8f1f3a","#c22647","#ff3355","#ff7a93"]},
+  teal:   {label:"Teal",   primary:"#14b8a6", rgb:"20,184,166",
+           scale:["#0f2a27","#134e4a","#0f766e","#0d9488","#14b8a6","#5eead4"]},
+  violet: {label:"Violet", primary:"#8b5cf6", rgb:"139,92,246",
+           scale:["#1e1430","#3b2566","#5b3a9e","#7c4dd6","#8b5cf6","#c4b5fd"]},
+  amber:  {label:"Amber",  primary:"#f59e0b", rgb:"245,158,11",
+           scale:["#2a1e0a","#57400f","#8a6414","#c07f0a","#f59e0b","#fcd34d"]}
+};
+let accentName = "pink", styleName = "tendril";
+try{
+  accentName = localStorage.getItem("ryopulse-accent") || "pink";
+  styleName = localStorage.getItem("ryopulse-style") || "tendril";
+}catch(e){}
+if(!ACCENTS[accentName]) accentName = "pink";
+if(styleName !== "lithic") styleName = "tendril";
+const accent = () => ACCENTS[accentName];
+function applySettings(){
+  document.documentElement.style.setProperty("--primary", accent().primary);
+  document.body.classList.toggle("lithic", styleName === "lithic");
+  document.querySelectorAll("#accentSwatches .swatch").forEach(b =>
+    b.classList.toggle("active", b.dataset.accent === accentName));
+  document.querySelectorAll("#styleSeg button").forEach(b =>
+    b.classList.toggle("active", b.dataset.style === styleName));
+}
+function renderSettings(){
+  $("accentSwatches").innerHTML = Object.entries(ACCENTS).map(([name, a]) =>
+    `<button class="swatch" data-accent="${name}">
+       <span class="dotc" style="background:${a.primary}"></span>${a.label}</button>`).join("");
+  document.querySelectorAll("#accentSwatches .swatch").forEach(b =>
+    b.addEventListener("click", () => {
+      accentName = b.dataset.accent;
+      try{ localStorage.setItem("ryopulse-accent", accentName); }catch(e){}
+      applySettings(); if(pulse) render();
+    }));
+  document.querySelectorAll("#styleSeg button").forEach(b =>
+    b.addEventListener("click", () => {
+      styleName = b.dataset.style;
+      try{ localStorage.setItem("ryopulse-style", styleName); }catch(e){}
+      applySettings();
+    }));
+  $("settingsRefresh").addEventListener("click", load);
+  applySettings();
+}
+function renderCore(){
+  const rows = [
+    ["Source", "live feed"],
+    ["Feed", location.href.replace(/[^/]*$/, "") + "pulse.json"],
+    ["Updated", pulse ? fmtStamp(pulse.generated_at) : "—"],
+    ["Readings", pulse ? String(pulse.usage.readings.length) : "—"],
+    ["Repo", "github.com/BalrajSinghGidda/ryopulse"]
+  ];
+  $("coreRows").innerHTML = rows.map(([k,v]) =>
+    `<div class="core-row"><span class="k">${k}</span><span class="v">${esc(v)}</span></div>`).join("");
+}
 const TEAL = ["#0f2a27","#134e4a","#0f766e","#14b8a6","#2dd4bf","#99f6e4"];
 function level(points){
   if(points <= 0) return 0; if(points <= 2) return 1; if(points <= 5) return 2;
@@ -355,7 +459,7 @@ function render(){
         heatHtml += `<div class="cell unknown${sat?" sat":""}" data-day="${k}"
           title="${fmtDay(k)} · no reading (unknown)"></div>`;
       } else {
-        const c = (sat ? TEAL : PINK)[level(day.points)];
+        const c = (sat ? TEAL : accent().scale)[level(day.points)];
         heatHtml += `<div class="cell${sat?" sat":""}${k===selectedDay?" selected":""}"
           data-day="${k}" style="background:${c}"
           title="${fmtDay(k)} · +${day.points} pts"></div>`;
@@ -367,7 +471,7 @@ function render(){
   $("heatRange").textContent = fmtDay(dayKey(startT)) + " – " + fmtDay(todayK) +
     " · hatched = no reading";
   $("legend").innerHTML = '<span class="sat-key">Sat · reset 9:18 pm</span> Less ' +
-    PINK.map(c => `<span class="cell" style="background:${c}"></span>`).join("") + " More";
+    accent().scale.map(c => `<span class="cell" style="background:${c}"></span>`).join("") + " More";
   const wrap = $("heatWrap"); wrap.scrollLeft = wrap.scrollWidth;
   document.querySelectorAll(".cell[data-day]").forEach(el =>
     el.addEventListener("click", () => { selectedDay = el.dataset.day; render(); }));
@@ -386,11 +490,12 @@ function render(){
   $("mountain").setAttribute("viewBox", `0 0 ${W} ${H}`);
   $("mountain").innerHTML = `
     <defs><pattern id="hatch" width="6" height="6" patternTransform="rotate(45)"
-      patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="rgba(255,51,85,.10)"/>
-      <line x1="0" y1="0" x2="0" y2="6" stroke="rgba(255,51,85,.45)" stroke-width="1.4"/></pattern></defs>
+      patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="rgba(${accent().rgb},.10)"/>
+      <line x1="0" y1="0" x2="0" y2="6" stroke="rgba(${accent().rgb},.45)" stroke-width="1.4"/></pattern></defs>
     ${area ? `<path d="${area}" fill="url(#hatch)"/><path d="${path}" fill="none"
-      stroke="#ff3355" stroke-width="2"/>` : ""}`;
+      stroke="${accent().primary}" stroke-width="2"/>` : ""}`;
 
+  renderCore();
   renderDayDetail(days);
   renderActivity(days);
   renderProjects(projects);
@@ -491,6 +596,8 @@ document.querySelectorAll(".navbtn[data-view]").forEach(b =>
     $("view-" + b.dataset.view).classList.add("active");
     $("pageTitle").textContent = b.textContent.trim();
   }));
+renderSettings();
+renderCore();
 load();
 </script>
 </body>
