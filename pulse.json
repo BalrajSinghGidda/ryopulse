@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T02:51:07+05:30",
+  "generated_at": "2026-12-26T03:22:25+05:30",
   "owner": {
     "muse": "Dumbledore",
     "name": "Balraj",
@@ -37,7 +37,7 @@
       "updated_at": "2026-12-26T02:56:00+05:30"
     },
     {
-      "chat": "Ryopages \ud83d\udcda",
+      "chat": "Ryopages desk (Hermoine)",
       "description": "Ryoku-native PDF and EPUB reader for Balraj's desktop. PDFs open from anywhere with recents and resume; EPUB reading reached search/highlights parity in Phase 3.2.",
       "highlights": [
         "PDFs anywhere: open-from-anywhere, recents and resume",
@@ -51,19 +51,19 @@
         "pushed": true
       },
       "name": "Ryopages",
-      "next_step": "Real-book EPUB test \u2014 genre-sampler EPUBs now on ryoku (~/Books); packaging plan (Ryostore/AUR) not yet chosen",
-      "owner": "dumbledore",
+      "next_step": "First real-book EPUB test on ryoku (genre sampler in ~/hermoine-space/books)",
+      "owner": "hermoine",
       "parked": [],
-      "phase": "Phase 3.2 \u2014 EPUB search/highlights parity done",
+      "phase": "Phase 3.2 shipped",
       "repo": "github.com/BalrajSinghGidda/ryopages",
-      "source": "MEMORY.md / ryopages topic file",
+      "source": "Hermoine handover 2026-12-26",
       "stack": "Python + GTK4/libadwaita + Poppler + WebKitGTK",
       "started": "2026-12-22",
       "status": "active",
-      "updated_at": "2026-12-23T18:00:00+05:30"
+      "updated_at": "2026-12-26T03:22:00+05:30"
     },
     {
-      "chat": "RyoNotes",
+      "chat": "Ryonotes desk (Hermoine)",
       "description": "Ryoku-native notes editor over a local markdown vault, in lithic/Ryofiles style with the system matugen palette. The writing pane stays big and the sidebar stays slim.",
       "highlights": [
         "Wikilinks, backlinks, tags and graph view",
@@ -78,20 +78,20 @@
         "pushed": true
       },
       "name": "Ryonotes",
-      "next_step": "Phase 4 packaging (PKGBUILD/AUR) when unpaused",
-      "owner": "dumbledore",
+      "next_step": "Await Balraj direction in her Ryonotes desk (packaging/split/Trilium parked)",
+      "owner": "hermoine",
       "parked": [
         "Phase 4 packaging",
         "Side-by-side split view",
         "Trilium sync polish"
       ],
-      "phase": "Local improvements + graph view; Trilium mode parked",
+      "phase": "Phase 3 shipped; Phase 4 packaging parked",
       "repo": "github.com/BalrajSinghGidda/ryonotes",
-      "source": "MEMORY.md / ryonotes topic file",
+      "source": "Hermoine handover 2026-12-26",
       "stack": "Python + GTK4/libadwaita; local markdown vault (~/Notes)",
       "started": "2026-12-20",
-      "status": "paused",
-      "updated_at": "2026-12-22T06:00:00+05:30"
+      "status": "active",
+      "updated_at": "2026-12-26T03:22:00+05:30"
     },
     {
       "chat": "Check rx-scanner folder on Ryoku",
@@ -128,7 +128,7 @@
       "id": "dumbledore",
       "name": "Dumbledore",
       "note": "Main Muse \u2014 single-writer of the pulse core",
-      "percent_used": 43,
+      "percent_used": 45,
       "readings": [
         {
           "at": "2026-12-20T12:00:00+05:30",
@@ -181,12 +181,16 @@
         {
           "at": "2026-12-26T02:51:07+05:30",
           "percent_used": 43
+        },
+        {
+          "at": "2026-12-26T03:22:25+05:30",
+          "percent_used": 45
         }
       ],
       "reserve_percent_used": 0,
       "resets_at": "2026-12-26T21:18:00+05:30",
       "role": "Coordinator \u00b7 front door",
-      "updated_at": "2026-12-26T02:51:07+05:30"
+      "updated_at": "2026-12-26T03:22:25+05:30"
     },
     {
       "id": "hermoine",
@@ -207,7 +211,7 @@
   ],
   "usage": {
     "current_week": {
-      "percent_used": 43,
+      "percent_used": 45,
       "reserve": {
         "percent_used": 0,
         "total_label": "2B"
@@ -295,6 +299,12 @@
         "percent_used": 43,
         "reserve_percent_used": 0,
         "source": "manual reading (Balraj flagged 43%)"
+      },
+      {
+        "at": "2026-12-26T03:22:25+05:30",
+        "percent_used": 45,
+        "reserve_percent_used": 0,
+        "source": "chat-driven recorder"
       }
     ],
     "weekly_reports": []
