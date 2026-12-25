@@ -8,25 +8,42 @@
   "projects": [
     {
       "chat": "RyoPulse \ud83d\udc93",
+      "description": "Tendril-style Hogwarts HQ dashboard tracking staff Muse usage and project progress. It opens on the staff roster, and each member gets their own scoped dashboard.",
+      "highlights": [
+        "Staff roster landing with per-member dashboards and sidebar/topbar switcher",
+        "Chat-driven readings (change-only, 30-min throttle) plus Hermoine's relay to Dumbledore as single-writer",
+        "8 themes x dark/light with accent mix-and-match and per-member theming toggle",
+        "Installable PWA on desktop and Android; GitHub repo is the live data feed",
+        "Honest heatmap: days without readings stay hatched unknown, never interpolated"
+      ],
       "id": "ryopulse",
       "last_commit": {
-        "date": "2026-12-25",
-        "hash": "e2b58b7",
+        "date": "2026-12-26",
+        "hash": "0bf656e",
         "pushed": true
       },
       "name": "RyoPulse",
       "next_step": "Life-ops panels later (Qyro, reminders, Acer screen, Gmail)",
+      "owner": "dumbledore",
       "parked": [
         "Life-ops panels (Qyro, reminders, Acer screen, Gmail)"
       ],
-      "phase": "GitHub Pages PWA + Space, same interface; themes/accents/dark-light-system",
+      "phase": "Staff-first Hogwarts dashboard; 8 themes, per-member theming",
       "repo": "github.com/BalrajSinghGidda/ryopulse",
       "source": "RyoPulse chat 2026-12-25",
+      "stack": "Static PWA on GitHub Pages + Muse Space, pulse.json feed",
+      "started": "2026-12-25",
       "status": "building",
-      "updated_at": "2026-12-25T15:20:58+05:30"
+      "updated_at": "2026-12-26T02:56:00+05:30"
     },
     {
       "chat": "Ryopages \ud83d\udcda",
+      "description": "Ryoku-native PDF and EPUB reader for Balraj's desktop. PDFs open from anywhere with recents and resume; EPUB reading reached search/highlights parity in Phase 3.2.",
+      "highlights": [
+        "PDFs anywhere: open-from-anywhere, recents and resume",
+        "EPUB support (Phase 3) via WebKitGTK 6.0",
+        "EPUB search and highlights parity (Phase 3.2)"
+      ],
       "id": "ryopages",
       "last_commit": {
         "date": "2026-12-23",
@@ -34,16 +51,26 @@
         "pushed": true
       },
       "name": "Ryopages",
-      "next_step": "Packaging plan (Ryostore/AUR) \u2014 offered, not yet chosen; real-book EPUB test pending (no EPUBs yet)",
+      "next_step": "Real-book EPUB test \u2014 genre-sampler EPUBs now on ryoku (~/Books); packaging plan (Ryostore/AUR) not yet chosen",
+      "owner": "dumbledore",
       "parked": [],
       "phase": "Phase 3.2 \u2014 EPUB search/highlights parity done",
       "repo": "github.com/BalrajSinghGidda/ryopages",
       "source": "MEMORY.md / ryopages topic file",
+      "stack": "Python + GTK4/libadwaita + Poppler + WebKitGTK",
+      "started": "2026-12-22",
       "status": "active",
       "updated_at": "2026-12-23T18:00:00+05:30"
     },
     {
       "chat": "RyoNotes",
+      "description": "Ryoku-native notes editor over a local markdown vault, in lithic/Ryofiles style with the system matugen palette. The writing pane stays big and the sidebar stays slim.",
+      "highlights": [
+        "Wikilinks, backlinks, tags and graph view",
+        "Daily note and quick capture; autosave, search and preview",
+        "Folder tree, tabs, trash, image paste and vim keys",
+        "Separate LOCAL | TRILIUM mode (localhost-only)"
+      ],
       "id": "ryonotes",
       "last_commit": {
         "date": "2026-12-22",
@@ -52,6 +79,7 @@
       },
       "name": "Ryonotes",
       "next_step": "Phase 4 packaging (PKGBUILD/AUR) when unpaused",
+      "owner": "dumbledore",
       "parked": [
         "Phase 4 packaging",
         "Side-by-side split view",
@@ -60,11 +88,19 @@
       "phase": "Local improvements + graph view; Trilium mode parked",
       "repo": "github.com/BalrajSinghGidda/ryonotes",
       "source": "MEMORY.md / ryonotes topic file",
+      "stack": "Python + GTK4/libadwaita; local markdown vault (~/Notes)",
+      "started": "2026-12-20",
       "status": "paused",
       "updated_at": "2026-12-22T06:00:00+05:30"
     },
     {
       "chat": "Check rx-scanner folder on Ryoku",
+      "description": "Scanner for printed prescriptions and pharmacy labels (TR-102) that recognises drug names from photos. Complete and in maintenance only after the external evaluation.",
+      "highlights": [
+        "275 drugs in the catalogue",
+        "Hold-out accuracy 0.68, macro-F1 0.683",
+        "TR-102 external completed 2026-12-22"
+      ],
       "id": "rx-scanner",
       "last_commit": {
         "date": "2026-12-22",
@@ -73,12 +109,15 @@
       },
       "name": "rx-scanner",
       "next_step": null,
+      "owner": "dumbledore",
       "parked": [
         "Stale sample confidences in deck \u2014 Balraj declined patch"
       ],
       "phase": "Complete \u2014 maintenance only (TR-102 external done 2026-12-22)",
       "repo": "github.com/BalrajSinghGidda/rx-scanner",
       "source": "MEMORY.md / rx-scanner topic file",
+      "stack": "OpenCV + Tesseract + fuzzy matching + scikit-learn + Streamlit",
+      "started": null,
       "status": "complete",
       "updated_at": "2026-12-22T18:00:00+05:30"
     }
@@ -88,12 +127,8 @@
     {
       "id": "dumbledore",
       "name": "Dumbledore",
-      "role": "Coordinator \u00b7 front door",
-      "percent_used": 43,
-      "reserve_percent_used": 0,
-      "resets_at": "2026-12-26T21:18:00+05:30",
-      "updated_at": "2026-12-26T02:51:07+05:30",
       "note": "Main Muse \u2014 single-writer of the pulse core",
+      "percent_used": 43,
       "readings": [
         {
           "at": "2026-12-20T12:00:00+05:30",
@@ -147,23 +182,27 @@
           "at": "2026-12-26T02:51:07+05:30",
           "percent_used": 43
         }
-      ]
+      ],
+      "reserve_percent_used": 0,
+      "resets_at": "2026-12-26T21:18:00+05:30",
+      "role": "Coordinator \u00b7 front door",
+      "updated_at": "2026-12-26T02:51:07+05:30"
     },
     {
       "id": "hermoine",
       "name": "Hermoine",
-      "role": "Knowledge \u00b7 reading \u00b7 study",
-      "percent_used": 1,
-      "reserve_percent_used": 0,
-      "resets_at": "2026-12-28T14:47:00+05:30",
-      "updated_at": "2026-12-26T02:30:21+05:30",
       "note": "Pilot week \u2014 review ~2 Jan",
+      "percent_used": 1,
       "readings": [
         {
           "at": "2026-12-26T02:30:21+05:30",
           "percent_used": 1
         }
-      ]
+      ],
+      "reserve_percent_used": 0,
+      "resets_at": "2026-12-28T14:47:00+05:30",
+      "role": "Knowledge \u00b7 reading \u00b7 study",
+      "updated_at": "2026-12-26T02:30:21+05:30"
     }
   ],
   "usage": {
