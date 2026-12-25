@@ -275,6 +275,32 @@ body.lithic .staff-avatar{border-radius:0}
 .chip.active{color:var(--sat);border-color:rgba(var(--sat-rgb),.55)}
 .project .phase{margin-top:7px;font-size:14.5px}
 .project .meta{color:var(--muted);font-size:13px;margin-top:5px;line-height:1.6}
+.project{cursor:pointer;border-radius:10px;padding-left:14px;padding-right:14px;
+  margin-left:-14px;margin-right:-14px;transition:background-color .15s ease}
+.project:hover,.project:focus-visible{background:var(--card2);outline:none}
+.project:hover .name,.project:focus-visible .name{color:var(--primary)}
+.project-open{color:var(--primary);font-weight:700;font-size:13px;margin-top:9px}
+body.lithic .project{border-radius:0}
+/* ---------- project detail ---------- */
+.back-link{display:inline-block;color:var(--primary);font-weight:700;font-size:14px;margin-bottom:18px}
+.project-avatar{width:80px;height:80px;border-radius:50%;background:var(--primary);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:800;flex:0 0 auto}
+body.lithic .project-avatar{border-radius:0}
+.project-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.project-desc{font-size:15.5px;line-height:1.65}
+.project-phase{color:var(--muted);font-size:14px;margin-top:10px;line-height:1.55}
+.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.detail-grid .panel{margin-bottom:18px}
+.detail-list{list-style:none}
+.detail-list li{padding:8px 0 8px 22px;position:relative;font-size:14.5px;line-height:1.55;
+  border-top:1px solid var(--row)}
+.detail-list li:first-child{border-top:none;padding-top:2px}
+.detail-list li::before{content:"▸";position:absolute;left:2px;color:var(--primary);font-weight:800}
+.detail-next{font-size:15px;line-height:1.6}
+.detail-sub{color:var(--muted);font-size:12px;font-weight:700;letter-spacing:.08em;
+  text-transform:uppercase;margin:18px 0 6px}
+.owner-link{color:var(--primary);font-weight:700}
+.owner-link:hover{text-decoration:underline}
 .view{display:none}.view.active{display:block}
 .error{border:1px solid var(--primary);color:var(--error-text);border-radius:10px;padding:14px 16px;margin-bottom:16px;font-size:14px}
 
@@ -399,6 +425,8 @@ body.lithic .staff-card{background:var(--card2)}
   .topbar{flex-wrap:wrap}
   .cards{grid-template-columns:1fr}
   .staff-grid{grid-template-columns:1fr}
+  .detail-grid{grid-template-columns:1fr}
+  .project-avatar{width:58px;height:58px;font-size:25px}
   .profile h1{font-size:24px}.avatar{width:58px;height:58px}.avatar svg{width:27px;height:27px}
   .contrib-stats .v{font-size:25px}
   .contrib-stats .mid{text-align:left}.contrib-stats .right{text-align:left}
@@ -477,7 +505,13 @@ body.lithic .staff-card{background:var(--card2)}
     </section>
 
     <section class="view" id="view-projects">
-      <div class="panel"><h3>Projects</h3><div id="projectsPage"></div></div>
+      <div class="panel"><h3>Projects</h3>
+        <p class="summary-strip">Click a project for its full detail page.</p>
+        <div id="projectsPage"></div></div>
+    </section>
+
+    <section class="view" id="view-project">
+      <div id="projectDetail"></div>
     </section>
 
     <section class="view" id="view-checkins">
@@ -570,7 +604,7 @@ function fmtStamp(iso){ const t = Date.parse(iso); if(isNaN(t)) return esc(iso);
   return p.d + " " + MONTHS[p.m] + ", " + fmtTime(t) + " IST"; }
 
 let pulse = null, selectedDay = null;
-let route = {page:"staff", member:null};
+let route = {page:"staff", member:null, project:null};
 function staffList(){
   let staff = pulse && Array.isArray(pulse.staff) ? [...pulse.staff] : [];
   if(!staff.some(m => m && m.id === "hermoine"))
@@ -739,7 +773,8 @@ function renderScopeControls(){
     }));
 }
 /* Which scope a route wears: member page -> that member; Settings reached
-   from a member -> that member; everything else -> main interface. */
+   from a member -> that member; project detail and everything else ->
+   main interface. */
 function scopeForRoute(r){
   if(r.page === "member") return r.member || "main";
   if(r.page === "settings" && r.member) return r.member;
@@ -874,7 +909,10 @@ function renderStaff(flag){
     el.addEventListener("click", () => { location.hash = "member/" + el.dataset.member; }));
 }
 function renderSwitcher(){
-  const inMember = route.page === "member";
+  /* Switcher stays visible inside a member and on project detail pages
+     (project pages wear the main-interface scope; the switcher is the way
+     back to a member). */
+  const inMember = route.page === "member" || route.page === "project";
   $("memberSwitch").hidden = !inMember;
   $("memberPills").hidden = !inMember;
   if(!inMember || !pulse) return;
@@ -1010,6 +1048,7 @@ function render(){
   renderDayDetail(days, member);
   renderActivity(days);
   renderProjects(projects, member);
+  renderProjectDetail(projects);
   renderWeekly(isMain ? (u.weekly_reports || []) : []);
 }
 
@@ -1059,7 +1098,8 @@ function renderActivity(days){
 
 function projectHtml(p){
   const c = p.last_commit || {};
-  return `<div class="project"><div class="head">
+  return `<div class="project" data-project="${esc(p.id)}" tabindex="0" role="link"
+      aria-label="Open ${esc(p.name)} details"><div class="head">
       <span class="name">${esc(p.name)}</span>
       <span class="chip ${esc(p.status)}">${esc(p.status)}</span>
       ${p.repo ? `<a href="https://${esc(p.repo)}" target="_blank" rel="noopener">${esc(p.repo)}</a>` : ""}
@@ -1070,7 +1110,8 @@ function projectHtml(p){
       ${c.hash ? "Last commit " + esc(c.hash) + " · " + esc(c.date) +
         (c.pushed ? " · pushed" : " · unpushed") + "<br>" : ""}
       ${p.parked && p.parked.length ? "Parked: " + p.parked.map(esc).join("; ") : ""}
-    </div></div>`;
+    </div>
+    <div class="project-open">View details →</div></div>`;
 }
 function renderProjects(projects, member){
   const html = projects.map(projectHtml).join("") ||
@@ -1080,6 +1121,80 @@ function renderProjects(projects, member){
       ' — projects land here as the pilot grows.</p>'
     : html;
   $("projectsPage").innerHTML = html;
+  document.querySelectorAll(".project[data-project]").forEach(el => {
+    const open = () => { location.hash = "project/" + el.dataset.project; };
+    el.addEventListener("click", e => {
+      if(e.target.closest && e.target.closest("a")) return; /* repo link */
+      open();
+    });
+    el.addEventListener("keydown", e => {
+      if(e.key === "Enter" || e.key === " "){ e.preventDefault(); open(); }
+    });
+  });
+}
+function renderProjectDetail(projects){
+  const box = $("projectDetail");
+  const p = (projects || []).find(x => x.id === route.project);
+  if(!p){
+    box.innerHTML = `<a class="back-link" href="#projects">← All projects</a>
+      <div class="panel"><h3>Project not found</h3>
+      <p class="empty">No project called “${esc(route.project || "")}” is tracked
+      in the pulse core. It may have been renamed or retired.</p></div>`;
+    return;
+  }
+  const c = p.last_commit || {};
+  const owner = p.owner ? staffList().find(m => m.id === p.owner) : null;
+  const facts = [];
+  if(p.stack) facts.push(["Stack", esc(p.stack)]);
+  if(p.repo) facts.push(["Repo",
+    `<a href="https://${esc(p.repo)}" target="_blank" rel="noopener">${esc(p.repo)}</a>`]);
+  if(p.chat) facts.push(["Chat desk", esc(p.chat)]);
+  if(owner) facts.push(["Owner",
+    `<button class="owner-link" data-owner="${esc(owner.id)}">${esc(owner.name)}</button>` +
+    (owner.role ? " · " + esc(owner.role) : "")]);
+  else if(p.owner) facts.push(["Owner", esc(p.owner)]);
+  if(p.started) facts.push(["Started", esc(fmtDay(p.started))]);
+  if(p.updated_at) facts.push(["Updated", esc(fmtStamp(p.updated_at))]);
+  if(c.hash) facts.push(["Last commit", esc(c.hash) +
+    (c.date ? " · " + esc(c.date) : "") + (c.pushed ? " · pushed" : " · unpushed")]);
+  const highlights = (p.highlights || []).filter(Boolean);
+  const parked = (p.parked || []).filter(Boolean);
+  box.innerHTML = `
+    <a class="back-link" href="#projects">← All projects</a>
+    <div class="profile">
+      <div class="project-avatar">${esc((p.name || "?")[0])}</div>
+      <div>
+        <div class="project-head"><h1>${esc(p.name)}</h1>
+          <span class="chip ${esc(p.status)}">${esc(p.status)}</span></div>
+        <div class="handle">@${esc(p.id)} · project</div>
+      </div>
+    </div>
+    <div class="panel">
+      ${p.description ? `<p class="project-desc">${esc(p.description)}</p>` : ""}
+      ${p.phase ? `<p class="project-phase"><b>Phase:</b> ${esc(p.phase)}</p>` : ""}
+      ${p.repo ? `<a class="btn" href="https://${esc(p.repo)}" target="_blank" rel="noopener">Open repo</a>` : ""}
+      ${owner ? `<button class="btn ghost" data-owner="${esc(owner.id)}">${esc(owner.name)}'s dashboard</button>` : ""}
+    </div>
+    <div class="detail-grid">
+      <div class="panel"><h3>Highlights</h3>
+        ${highlights.length
+          ? `<ul class="detail-list">${highlights.map(h => `<li>${esc(h)}</li>`).join("")}</ul>`
+          : '<p class="empty">No highlights recorded yet.</p>'}
+      </div>
+      <div class="panel"><h3>Next step</h3>
+        <p class="detail-next">${p.next_step ? esc(p.next_step)
+          : "Nothing queued — complete / maintenance only."}</p>
+        ${parked.length ? `<div class="detail-sub">Parked</div>
+          <ul class="detail-list">${parked.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
+      </div>
+    </div>
+    <div class="panel"><h3>Details</h3>
+      <div class="core-rows">${facts.map(([k,v]) =>
+        `<div class="core-row"><span class="k">${esc(k)}</span><span class="v">${v}</span></div>`).join("")}
+      </div>
+    </div>`;
+  box.querySelectorAll("[data-owner]").forEach(el =>
+    el.addEventListener("click", () => { location.hash = "member/" + el.dataset.owner; }));
 }
 function renderWeekly(reports){
   if(!reports.length){ $("weeklyPanel").hidden = true; return; }
@@ -1108,10 +1223,14 @@ async function load(){
 $("refreshBtn").addEventListener("click", load);
 function parseRoute(){
   const h = location.hash.replace(/^#\/?/, "");
-  if(h.startsWith("member/")) return {page:"member", member:h.slice(7) || "dumbledore"};
-  if(h === "settings") return {page:h, member:route.member};
-  if(["projects","checkins"].includes(h)) return {page:h, member:null};
-  return {page:"staff", member:null};
+  if(h.startsWith("member/")) return {page:"member", member:h.slice(7) || "dumbledore", project:null};
+  /* Project detail wears the main-interface scope; remember the member we
+     came from so the switcher keeps its active state. */
+  if(h.startsWith("project/")) return {page:"project", member:route.member || null,
+    project:h.slice(8) || null};
+  if(h === "settings") return {page:h, member:route.member, project:null};
+  if(["projects","checkins"].includes(h)) return {page:h, member:null, project:null};
+  return {page:"staff", member:null, project:null};
 }
 function applyRoute(){
   const prevMember = route.member, prevPage = route.page;
@@ -1126,11 +1245,14 @@ function applyRoute(){
   document.querySelectorAll(".navbtn[data-view]").forEach(b => {
     const active = (b.dataset.view === "home" &&
       (route.page === "staff" || route.page === "member")) ||
+      (b.dataset.view === "projects" && route.page === "project") ||
       b.dataset.view === route.page;
     b.classList.toggle("active", active);
   });
   $("pageTitle").textContent = route.page === "staff" ? "Staff"
     : route.page === "member" ? (pulse ? memberById(route.member).name : "Member")
+    : route.page === "project" ? ((pulse && (pulse.projects || [])
+        .find(p => p.id === route.project) || {}).name || "Project")
     : route.page[0].toUpperCase() + route.page.slice(1);
   if(pulse) render(); else renderSwitcher();
   window.scrollTo(0, 0);
