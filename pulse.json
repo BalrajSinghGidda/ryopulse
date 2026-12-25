@@ -1,145 +1,151 @@
 {
- "generated_at": "2026-12-25T13:58:34+05:30",
- "owner": {
-  "muse": "Harry Potter",
-  "name": "Balraj",
-  "timezone": "Asia/Calcutta"
- },
- "projects": [
-  {
-   "chat": "RyoPulse 💓",
-   "id": "ryopulse",
-   "last_commit": {
-    "date": "2026-12-25",
-    "hash": "bcb6a8d",
-    "pushed": false
-   },
-   "name": "RyoPulse",
-   "next_step": "Life-ops panels later; daily usage job feeds both faces",
-   "parked": [
-    "Life-ops panels (Qyro, reminders, Acer screen, Gmail)"
-   ],
-   "phase": "Phase 2.1 — full Tendril inspiration both faces; Tendril/Lithic style toggle",
-   "repo": null,
-   "source": "Brainstorming decisions 2026-12-25 ~2am IST",
-   "status": "building",
-   "updated_at": "2026-12-25T02:29:00+05:30"
+  "generated_at": "2026-12-25T14:56:07+05:30",
+  "owner": {
+    "muse": "Harry Potter",
+    "name": "Balraj",
+    "timezone": "Asia/Calcutta"
   },
-  {
-   "chat": "Ryopages 📚",
-   "id": "ryopages",
-   "last_commit": {
-    "date": "2026-12-23",
-    "hash": "63c6d8d",
-    "pushed": true
-   },
-   "name": "Ryopages",
-   "next_step": "Packaging plan (Ryostore/AUR) — offered, not yet chosen; real-book EPUB test pending (no EPUBs yet)",
-   "parked": [],
-   "phase": "Phase 3.2 — EPUB search/highlights parity done",
-   "repo": "github.com/BalrajSinghGidda/ryopages",
-   "source": "MEMORY.md / ryopages topic file",
-   "status": "active",
-   "updated_at": "2026-12-23T18:00:00+05:30"
-  },
-  {
-   "chat": "RyoNotes",
-   "id": "ryonotes",
-   "last_commit": {
-    "date": "2026-12-22",
-    "hash": "7f138a5",
-    "pushed": true
-   },
-   "name": "Ryonotes",
-   "next_step": "Phase 4 packaging (PKGBUILD/AUR) when unpaused",
-   "parked": [
-    "Phase 4 packaging",
-    "Side-by-side split view",
-    "Trilium sync polish"
-   ],
-   "phase": "Local improvements + graph view; Trilium mode parked",
-   "repo": "github.com/BalrajSinghGidda/ryonotes",
-   "source": "MEMORY.md / ryonotes topic file",
-   "status": "paused",
-   "updated_at": "2026-12-22T06:00:00+05:30"
-  },
-  {
-   "chat": "Check rx-scanner folder on Ryoku",
-   "id": "rx-scanner",
-   "last_commit": {
-    "date": "2026-12-22",
-    "hash": "a1a92d0",
-    "pushed": true
-   },
-   "name": "rx-scanner",
-   "next_step": null,
-   "parked": [
-    "Stale sample confidences in deck — Balraj declined patch"
-   ],
-   "phase": "Complete — maintenance only (TR-102 external done 2026-12-22)",
-   "repo": "github.com/BalrajSinghGidda/rx-scanner",
-   "source": "MEMORY.md / rx-scanner topic file",
-   "status": "complete",
-   "updated_at": "2026-12-22T18:00:00+05:30"
-  }
- ],
- "schema_version": 1,
- "usage": {
-  "current_week": {
-   "percent_used": 33,
-   "reserve": {
-    "percent_used": 0,
-    "total_label": "2B"
-   },
-   "resets_at": "2026-12-26T21:18:00+05:30",
-   "started_at": "2026-12-19T21:18:00+05:30"
-  },
-  "flag_threshold_percent": 70,
-  "plan": "free",
-  "readings": [
-   {
-    "at": "2026-12-20T12:00:00+05:30",
-    "percent_used": 4,
-    "reserve_percent_used": 0,
-    "source": "usage-log.md (mid-week reading, exact time not recorded; noon placeholder)"
-   },
-   {
-    "at": "2026-12-25T01:54:00+05:30",
-    "percent_used": 24,
-    "reserve_percent_used": 0,
-    "source": "usage-log.md"
-   },
-   {
-    "at": "2026-12-25T03:27:25+05:30",
-    "percent_used": 30,
-    "reserve_percent_used": 0,
-    "source": "manual anomaly-hours reading (Balraj + Harry, 3am session)"
-   },
-   {
-    "at": "2026-12-25T07:56:04+05:30",
-    "percent_used": 31,
-    "reserve_percent_used": 0,
-    "source": "2-hourly waking-hours recorder"
-   },
-   {
-    "at": "2026-12-25T09:56:55+05:30",
-    "percent_used": 32,
-    "reserve_percent_used": 0,
-    "source": "2-hourly waking-hours recorder"
-   },
-   {
-    "at": "2026-12-25T11:58:39+05:30",
-    "percent_used": 32,
-    "reserve_percent_used": 0,
-    "source": "2-hourly waking-hours recorder"
-   },
-   {
-    "at": "2026-12-25T13:58:34+05:30",
-    "percent_used": 33,
-    "reserve_percent_used": 0,
-    "source": "2-hourly waking-hours recorder"
-   }
+  "projects": [
+    {
+      "chat": "RyoPulse \ud83d\udc93",
+      "id": "ryopulse",
+      "last_commit": {
+        "date": "2026-12-25",
+        "hash": "bcb6a8d",
+        "pushed": false
+      },
+      "name": "RyoPulse",
+      "next_step": "Life-ops panels later; daily usage job feeds both faces",
+      "parked": [
+        "Life-ops panels (Qyro, reminders, Acer screen, Gmail)"
+      ],
+      "phase": "Phase 2.1 \u2014 full Tendril inspiration both faces; Tendril/Lithic style toggle",
+      "repo": null,
+      "source": "Brainstorming decisions 2026-12-25 ~2am IST",
+      "status": "building",
+      "updated_at": "2026-12-25T02:29:00+05:30"
+    },
+    {
+      "chat": "Ryopages \ud83d\udcda",
+      "id": "ryopages",
+      "last_commit": {
+        "date": "2026-12-23",
+        "hash": "63c6d8d",
+        "pushed": true
+      },
+      "name": "Ryopages",
+      "next_step": "Packaging plan (Ryostore/AUR) \u2014 offered, not yet chosen; real-book EPUB test pending (no EPUBs yet)",
+      "parked": [],
+      "phase": "Phase 3.2 \u2014 EPUB search/highlights parity done",
+      "repo": "github.com/BalrajSinghGidda/ryopages",
+      "source": "MEMORY.md / ryopages topic file",
+      "status": "active",
+      "updated_at": "2026-12-23T18:00:00+05:30"
+    },
+    {
+      "chat": "RyoNotes",
+      "id": "ryonotes",
+      "last_commit": {
+        "date": "2026-12-22",
+        "hash": "7f138a5",
+        "pushed": true
+      },
+      "name": "Ryonotes",
+      "next_step": "Phase 4 packaging (PKGBUILD/AUR) when unpaused",
+      "parked": [
+        "Phase 4 packaging",
+        "Side-by-side split view",
+        "Trilium sync polish"
+      ],
+      "phase": "Local improvements + graph view; Trilium mode parked",
+      "repo": "github.com/BalrajSinghGidda/ryonotes",
+      "source": "MEMORY.md / ryonotes topic file",
+      "status": "paused",
+      "updated_at": "2026-12-22T06:00:00+05:30"
+    },
+    {
+      "chat": "Check rx-scanner folder on Ryoku",
+      "id": "rx-scanner",
+      "last_commit": {
+        "date": "2026-12-22",
+        "hash": "a1a92d0",
+        "pushed": true
+      },
+      "name": "rx-scanner",
+      "next_step": null,
+      "parked": [
+        "Stale sample confidences in deck \u2014 Balraj declined patch"
+      ],
+      "phase": "Complete \u2014 maintenance only (TR-102 external done 2026-12-22)",
+      "repo": "github.com/BalrajSinghGidda/rx-scanner",
+      "source": "MEMORY.md / rx-scanner topic file",
+      "status": "complete",
+      "updated_at": "2026-12-22T18:00:00+05:30"
+    }
   ],
-  "weekly_reports": []
- }
+  "schema_version": 1,
+  "usage": {
+    "current_week": {
+      "percent_used": 37,
+      "reserve": {
+        "percent_used": 0,
+        "total_label": "2B"
+      },
+      "resets_at": "2026-12-26T21:18:00+05:30",
+      "started_at": "2026-12-19T21:18:00+05:30"
+    },
+    "flag_threshold_percent": 70,
+    "plan": "free",
+    "readings": [
+      {
+        "at": "2026-12-20T12:00:00+05:30",
+        "percent_used": 4,
+        "reserve_percent_used": 0,
+        "source": "usage-log.md (mid-week reading, exact time not recorded; noon placeholder)"
+      },
+      {
+        "at": "2026-12-25T01:54:00+05:30",
+        "percent_used": 24,
+        "reserve_percent_used": 0,
+        "source": "usage-log.md"
+      },
+      {
+        "at": "2026-12-25T03:27:25+05:30",
+        "percent_used": 30,
+        "reserve_percent_used": 0,
+        "source": "manual anomaly-hours reading (Balraj + Harry, 3am session)"
+      },
+      {
+        "at": "2026-12-25T07:56:04+05:30",
+        "percent_used": 31,
+        "reserve_percent_used": 0,
+        "source": "2-hourly waking-hours recorder"
+      },
+      {
+        "at": "2026-12-25T09:56:55+05:30",
+        "percent_used": 32,
+        "reserve_percent_used": 0,
+        "source": "2-hourly waking-hours recorder"
+      },
+      {
+        "at": "2026-12-25T11:58:39+05:30",
+        "percent_used": 32,
+        "reserve_percent_used": 0,
+        "source": "2-hourly waking-hours recorder"
+      },
+      {
+        "at": "2026-12-25T13:58:34+05:30",
+        "percent_used": 33,
+        "reserve_percent_used": 0,
+        "source": "2-hourly waking-hours recorder"
+      },
+      {
+        "at": "2026-12-25T14:56:07+05:30",
+        "percent_used": 37,
+        "reserve_percent_used": 0,
+        "source": "manual reading (Balraj flagged 36%)"
+      }
+    ],
+    "weekly_reports": []
+  }
 }
