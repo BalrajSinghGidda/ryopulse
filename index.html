@@ -7,10 +7,58 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%23ff3355'/%3E%3Ctext x='50' y='68' font-size='52' text-anchor='middle' fill='white'%3E%E2%99%A5%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Geologica:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>
+/* Theme palettes applied before first paint (no flash). Main script reuses. */
+window.__PALETTES = {
+  pink:  {label:"Pink", primary:"#ff3355", rgb:"255,51,85",
+    scale:["#2a141c","#5c1a2b","#8f1f3a","#c22647","#ff3355","#ff7a93"],
+    vars:{"--bg":"#070304","--card":"#150a0e","--card2":"#1c0d13","--sidebar":"#0a0406",
+      "--muted":"#b8a6ab","--border":"#3a1f28","--track":"#2a141c","--cell":"#241118",
+      "--unk-a":"#1d0e14","--unk-b":"#12070b","--row":"#26131b","--error-text":"#ffb3c0"}},
+  teal:  {label:"Teal", primary:"#14b8a6", rgb:"20,184,166",
+    scale:["#0f2a27","#134e4a","#0f766e","#0d9488","#14b8a6","#5eead4"],
+    vars:{"--bg":"#030706","--card":"#0a1514","--card2":"#0d1c1a","--sidebar":"#040a09",
+      "--muted":"#a6bab5","--border":"#1f3a36","--track":"#142a27","--cell":"#11241f",
+      "--unk-a":"#0e1d1a","--unk-b":"#071210","--row":"#132622","--error-text":"#99f6e4"}},
+  violet:{label:"Violet", primary:"#8b5cf6", rgb:"139,92,246",
+    scale:["#1e1430","#3b2566","#5b3a9e","#7c4dd6","#8b5cf6","#c4b5fd"],
+    vars:{"--bg":"#050309","--card":"#120a1e","--card2":"#180d28","--sidebar":"#08050f",
+      "--muted":"#b3a6c9","--border":"#2e1f4a","--track":"#20143a","--cell":"#1a1130",
+      "--unk-a":"#160e28","--unk-b":"#0d0718","--row":"#1e1433","--error-text":"#ddd6fe"}},
+  amber: {label:"Amber", primary:"#f59e0b", rgb:"245,158,11",
+    scale:["#2a1e0a","#57400f","#8a6414","#c07f0a","#f59e0b","#fcd34d"],
+    vars:{"--bg":"#070503","--card":"#171006","--card2":"#1f1508","--sidebar":"#0a0703",
+      "--muted":"#c2b096","--border":"#42301a","--track":"#2e2110","--cell":"#261a0c",
+      "--unk-a":"#201608","--unk-b":"#140d05","--row":"#2a1e0f","--error-text":"#fde68a"}}
+};
+(function(){
+  var theme="pink", accent="match", style="tendril";
+  try{
+    theme=localStorage.getItem("ryopulse-theme")||"pink";
+    accent=localStorage.getItem("ryopulse-accent")||"match";
+    style=localStorage.getItem("ryopulse-style")||"tendril";
+  }catch(e){}
+  if(!window.__PALETTES[theme]) theme="pink";
+  var eff = (accent==="match"||!window.__PALETTES[accent]) ? theme : accent;
+  var root=document.documentElement;
+  var vars=window.__PALETTES[theme].vars;
+  for(var k in vars) root.style.setProperty(k,vars[k]);
+  root.style.setProperty("--primary",window.__PALETTES[eff].primary);
+  /* Saturday reset column: teal normally; pink when effective accent is teal,
+     so it always contrasts with the weekday scale. */
+  var sat = eff==="teal" ? window.__PALETTES.pink : window.__PALETTES.teal;
+  root.style.setProperty("--sat", eff==="teal" ? "#ff3355" : "#2dd4bf");
+  root.style.setProperty("--sat-rgb", sat.rgb);
+  if(style==="lithic") document.addEventListener("DOMContentLoaded",function(){
+    document.body.classList.add("lithic"); });
+})();
+</script>
 <style>
 :root{
   --bg:#070304; --card:#150a0e; --card2:#1c0d13; --primary:#ff3355;
-  --muted:#b8a6ab; --border:#3a1f28; --text:#ffffff; --teal:#2dd4bf;
+  --muted:#b8a6ab; --border:#3a1f28; --text:#ffffff; --sat:#2dd4bf; --sat-rgb:20,184,166;
+  --sidebar:#0a0406; --track:#2a141c; --cell:#241118; --unk-a:#1d0e14; --unk-b:#12070b;
+  --row:#26131b; --error-text:#ffb3c0;
   --cut:14px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -25,7 +73,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 /* ---------- sidebar ---------- */
 .sidebar{width:264px;flex:0 0 264px;border-right:1px solid var(--border);
   padding:24px 18px;display:flex;flex-direction:column;gap:6px;
-  position:sticky;top:0;height:100vh;background:#0a0406}
+  position:sticky;top:0;height:100vh;background:var(--sidebar)}
 .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;padding:2px 10px 20px}
 .brand .heart{color:var(--primary);display:flex}.brand .heart svg{width:20px;height:20px}
 .brand .refresh{margin-left:auto;color:var(--muted);padding:5px;border-radius:8px;display:flex}.brand .refresh svg{width:17px;height:17px}
@@ -42,12 +90,12 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
   clip-path:polygon(var(--cut) 0,100% 0,100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%,0 var(--cut))}
 .pulse-core .t{font-weight:700;font-size:14px}
 .pulse-core .s{color:var(--muted);font-size:12.5px;margin-top:3px;line-height:1.45}
-.pulse-core .live{color:var(--teal);font-weight:600}
+.pulse-core .live{color:var(--sat);font-weight:600}
 .side-foot{display:flex;align-items:center;gap:10px;padding:12px 8px 2px}
 .side-foot .avatar{width:34px;height:34px}.side-foot .avatar svg{width:16px;height:16px}
 .side-foot .n{font-size:13.5px;font-weight:700;line-height:1.25}
 .side-foot .s{font-size:12px;color:var(--muted)}
-.side-foot .dot{color:var(--teal)}
+.side-foot .dot{color:var(--sat)}
 /* ---------- main ---------- */
 .main{flex:1;min-width:0;padding:26px 44px 52px;max-width:1320px;margin:0 auto;width:100%}
 .topbar{display:flex;align-items:baseline;justify-content:space-between;gap:14px;margin-bottom:24px}
@@ -65,7 +113,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 .card .big{font-size:40px;font-weight:800;line-height:1}
 .card .big small{font-size:20px;font-weight:600;color:var(--muted)}
 .card .label{color:var(--muted);font-size:14px;margin-top:9px;line-height:1.5}
-.bar{height:6px;background:#2a141c;border-radius:3px;margin-top:13px;position:relative}
+.bar{height:6px;background:var(--track);border-radius:3px;margin-top:13px;position:relative}
 .bar .fill{height:100%;background:var(--primary);border-radius:3px;min-width:2px}
 .bar .flag{position:absolute;top:-3px;width:2px;height:12px;background:#f5c542}
 .flag-note{color:var(--muted);font-size:12px;margin-top:7px}
@@ -83,49 +131,49 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
   font-size:11.5px;margin-bottom:7px}
 .heat{display:grid;grid-template-rows:repeat(7,auto);grid-auto-flow:column;
   grid-auto-columns:1fr;gap:3px}
-.cell{border-radius:3px;background:#241118;cursor:pointer;border:1px solid transparent;aspect-ratio:1/1;width:100%}
+.cell{border-radius:3px;background:var(--cell);cursor:pointer;border:1px solid transparent;aspect-ratio:1/1;width:100%}
 .cell:hover{border-color:#fff}
 .cell.future{background:transparent;cursor:default}
 .cell.future:hover{border-color:transparent}
-.cell.unknown{background:repeating-linear-gradient(45deg,#1d0e14 0 3px,#12070b 3px 6px)}
-.cell.sat.unknown{box-shadow:inset 0 0 0 1px rgba(45,212,191,.55)}
+.cell.unknown{background:repeating-linear-gradient(45deg,var(--unk-a) 0 3px,var(--unk-b) 3px 6px)}
+.cell.sat.unknown{box-shadow:inset 0 0 0 1px rgba(var(--sat-rgb),.55)}
 .cell.selected{border-color:#fff;box-shadow:0 0 0 1px #fff}
 .heat-foot{display:flex;justify-content:space-between;align-items:center;gap:14px;
   color:var(--muted);font-size:12.5px;margin-top:10px;flex-wrap:wrap}
 .legend{display:flex;align-items:center;gap:4px}
 .legend .cell{width:13px;height:13px;cursor:default;aspect-ratio:auto}
 .legend .cell:hover{border-color:transparent}
-.sat-key{color:var(--teal)}
+.sat-key{color:var(--sat)}
 .day-detail{border:1px solid var(--border);background:var(--card2);padding:16px 18px;margin-top:14px;
   clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
 .day-detail h4{font-size:16px;margin-bottom:4px}
 .day-detail .sub{color:var(--muted);font-size:13px;margin-bottom:10px}
-.reset-banner{border:1px solid rgba(45,212,191,.5);color:var(--teal);border-radius:8px;
+.reset-banner{border:1px solid rgba(var(--sat-rgb),.5);color:var(--sat);border-radius:8px;
   padding:8px 12px;font-size:13.5px;margin-bottom:12px}
-.reading-row{display:flex;gap:14px;align-items:baseline;padding:7px 0;border-top:1px solid #26131b;font-size:14px;flex-wrap:wrap}
+.reading-row{display:flex;gap:14px;align-items:baseline;padding:7px 0;border-top:1px solid var(--row);font-size:14px;flex-wrap:wrap}
 .reading-row .time{font-weight:700;min-width:86px}
 .reading-row .pct{min-width:52px}
 .reading-row .gain{color:var(--primary);font-weight:700;min-width:64px}
 .reading-row .src{color:var(--muted);font-size:12.5px}
-.reset-divider{color:var(--teal);font-size:12.5px;font-weight:700;letter-spacing:.04em;
-  text-transform:uppercase;padding:9px 0 2px;border-top:1px dashed rgba(45,212,191,.5)}
+.reset-divider{color:var(--sat);font-size:12.5px;font-weight:700;letter-spacing:.04em;
+  text-transform:uppercase;padding:9px 0 2px;border-top:1px dashed rgba(var(--sat-rgb),.5)}
 .empty{color:var(--muted);font-size:14px;line-height:1.55}
-.activity-row{display:flex;gap:14px;align-items:baseline;padding:9px 0;border-top:1px solid #26131b;font-size:14px;flex-wrap:wrap}
+.activity-row{display:flex;gap:14px;align-items:baseline;padding:9px 0;border-top:1px solid var(--row);font-size:14px;flex-wrap:wrap}
 .activity-row:first-of-type{border-top:none}
 .activity-row .when{color:var(--muted);min-width:150px;font-size:13px}
 .activity-row .gain{color:var(--primary);font-weight:700}
-.project{border-top:1px solid #26131b;padding:16px 0}
+.project{border-top:1px solid var(--row);padding:16px 0}
 .project:first-of-type{border-top:none;padding-top:2px}
 .project .head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .project .name{font-size:17px;font-weight:700}
 .chip{font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;
   padding:3px 9px;border-radius:20px;border:1px solid var(--border);color:var(--muted)}
 .chip.building{color:#fff;background:var(--primary);border-color:var(--primary)}
-.chip.active{color:var(--teal);border-color:rgba(45,212,191,.55)}
+.chip.active{color:var(--sat);border-color:rgba(var(--sat-rgb),.55)}
 .project .phase{margin-top:7px;font-size:14.5px}
 .project .meta{color:var(--muted);font-size:13px;margin-top:5px;line-height:1.6}
 .view{display:none}.view.active{display:block}
-.error{border:1px solid var(--primary);color:#ffb3c0;border-radius:10px;padding:14px 16px;margin-bottom:16px;font-size:14px}
+.error{border:1px solid var(--primary);color:var(--error-text);border-radius:10px;padding:14px 16px;margin-bottom:16px;font-size:14px}
 
 /* ---------- settings ---------- */
 .set-group{margin-bottom:26px}.set-group:last-child{margin-bottom:0}
@@ -142,7 +190,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 .seg button{padding:9px 20px;color:var(--muted);font-weight:600;font-size:14px}
 .seg button.active{background:var(--primary);color:#fff}
 .core-rows{font-size:14px}
-.core-row{display:flex;gap:16px;padding:8px 0;border-top:1px solid #26131b;flex-wrap:wrap}
+.core-row{display:flex;gap:16px;padding:8px 0;border-top:1px solid var(--row);flex-wrap:wrap}
 .core-row:first-of-type{border-top:none}
 .core-row .k{color:var(--muted);min-width:130px}
 .core-row .v{font-family:ui-monospace,Menlo,monospace;font-size:13.5px;word-break:break-all}
@@ -178,7 +226,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 .btn.ghost:hover{--edge:var(--muted)}
 .seg{--c:8px;--fill:var(--card2)}
 .error{--c:10px;--edge:var(--primary);--fill:var(--bg);border-radius:0}
-.reset-banner{--c:8px;--edge:rgba(45,212,191,.55);--fill:var(--card2);border-radius:0}
+.reset-banner{--c:8px;--edge:rgba(var(--sat-rgb),.55);--fill:var(--card2);border-radius:0}
 /* ---------- lithic style ---------- */
 body.lithic{--cut:0px;font-family:ui-monospace,"JetBrains Mono",Menlo,Consolas,monospace}
 body.lithic .card,body.lithic .panel,body.lithic .pulse-core,body.lithic .day-detail,
@@ -192,7 +240,7 @@ body.lithic .seg,body.lithic .btn.ghost,body.lithic .reset-banner{background:var
 body.lithic .btn{background:var(--primary)}
 body.lithic .btn.ghost{background:var(--card2)}
 body.lithic .error{background:var(--bg);border-color:var(--primary)}
-body.lithic .reset-banner{border-color:rgba(45,212,191,.55)}
+body.lithic .reset-banner{border-color:rgba(var(--sat-rgb),.55)}
 body.lithic .swatch.active{border-color:var(--primary)}
 body.lithic .navbtn,body.lithic .cell,body.lithic .chip,body.lithic .bar,
 body.lithic .bar .fill,body.lithic .reset-banner,body.lithic .error{border-radius:0}
@@ -294,8 +342,13 @@ body.lithic .card,body.lithic .panel{background:var(--bg)}
     <section class="view" id="view-settings">
       <div class="panel"><h3>Settings</h3>
         <div class="set-group">
+          <h4>Theme</h4>
+          <p class="hint">Full palette: background, cards, borders and text tint. Saved on this device.</p>
+          <div class="swatches" id="themeSwatches"></div>
+        </div>
+        <div class="set-group">
           <h4>Accent</h4>
-          <p class="hint">Recolours the avatar, progress bar, gains and heatmap scale. Saved on this device.</p>
+          <p class="hint">Avatar, progress bar, gains and heatmap scale. Match follows the theme; pick a colour to mix and match. Saturday reset column stays contrasting. Saved on this device.</p>
           <div class="swatches" id="accentSwatches"></div>
         </div>
         <div class="set-group">
@@ -381,34 +434,52 @@ function streaks(days, projects){
   }
   return {cur, longest};
 }
-const ACCENTS = {
-  pink:   {label:"Pink",   primary:"#ff3355", rgb:"255,51,85",
-           scale:["#2a141c","#5c1a2b","#8f1f3a","#c22647","#ff3355","#ff7a93"]},
-  teal:   {label:"Teal",   primary:"#14b8a6", rgb:"20,184,166",
-           scale:["#0f2a27","#134e4a","#0f766e","#0d9488","#14b8a6","#5eead4"]},
-  violet: {label:"Violet", primary:"#8b5cf6", rgb:"139,92,246",
-           scale:["#1e1430","#3b2566","#5b3a9e","#7c4dd6","#8b5cf6","#c4b5fd"]},
-  amber:  {label:"Amber",  primary:"#f59e0b", rgb:"245,158,11",
-           scale:["#2a1e0a","#57400f","#8a6414","#c07f0a","#f59e0b","#fcd34d"]}
-};
-let accentName = "pink", styleName = "tendril";
+const PALETTES = window.__PALETTES;
+let themeName = "pink", accentName = "match", styleName = "tendril";
 try{
-  accentName = localStorage.getItem("ryopulse-accent") || "pink";
+  themeName = localStorage.getItem("ryopulse-theme") || "pink";
+  accentName = localStorage.getItem("ryopulse-accent") || "match";
   styleName = localStorage.getItem("ryopulse-style") || "tendril";
 }catch(e){}
-if(!ACCENTS[accentName]) accentName = "pink";
+if(!PALETTES[themeName]) themeName = "pink";
+if(accentName !== "match" && !PALETTES[accentName]) accentName = "match";
 if(styleName !== "lithic") styleName = "tendril";
-const accent = () => ACCENTS[accentName];
+const effectiveAccent = () => accentName === "match" ? themeName : accentName;
+const accent = () => PALETTES[effectiveAccent()];
+/* Saturday scale: teal, unless effective accent is teal -> pink, so the
+   reset column always contrasts with weekdays. */
+const satScale = () => effectiveAccent() === "teal"
+  ? PALETTES.pink.scale : ["#0f2a27","#134e4a","#0f766e","#14b8a6","#2dd4bf","#99f6e4"];
 function applySettings(){
-  document.documentElement.style.setProperty("--primary", accent().primary);
+  const root = document.documentElement;
+  for(const [k,v] of Object.entries(PALETTES[themeName].vars))
+    root.style.setProperty(k, v);
+  root.style.setProperty("--primary", accent().primary);
+  root.style.setProperty("--sat", effectiveAccent() === "teal" ? "#ff3355" : "#2dd4bf");
+  root.style.setProperty("--sat-rgb",
+    (effectiveAccent() === "teal" ? PALETTES.pink : PALETTES.teal).rgb);
   document.body.classList.toggle("lithic", styleName === "lithic");
+  document.querySelectorAll("#themeSwatches .swatch").forEach(b =>
+    b.classList.toggle("active", b.dataset.theme === themeName));
   document.querySelectorAll("#accentSwatches .swatch").forEach(b =>
     b.classList.toggle("active", b.dataset.accent === accentName));
   document.querySelectorAll("#styleSeg button").forEach(b =>
     b.classList.toggle("active", b.dataset.style === styleName));
 }
 function renderSettings(){
-  $("accentSwatches").innerHTML = Object.entries(ACCENTS).map(([name, a]) =>
+  $("themeSwatches").innerHTML = Object.entries(PALETTES).map(([name, t]) =>
+    `<button class="swatch" data-theme="${name}">
+       <span class="dotc" style="background:conic-gradient(${t.primary} 0 50%, ${t.vars["--card"]} 50% 100%);border:1px solid ${t.vars["--border"]}"></span>${t.label}</button>`).join("");
+  document.querySelectorAll("#themeSwatches .swatch").forEach(b =>
+    b.addEventListener("click", () => {
+      themeName = b.dataset.theme;
+      try{ localStorage.setItem("ryopulse-theme", themeName); }catch(e){}
+      applySettings(); if(pulse) render();
+    }));
+  $("accentSwatches").innerHTML =
+    `<button class="swatch" data-accent="match">
+       <span class="dotc" style="background:conic-gradient(#ff3355 0 25%,#14b8a6 25% 50%,#8b5cf6 50% 75%,#f59e0b 75% 100%)"></span>Match theme</button>` +
+    Object.entries(PALETTES).map(([name, a]) =>
     `<button class="swatch" data-accent="${name}">
        <span class="dotc" style="background:${a.primary}"></span>${a.label}</button>`).join("");
   document.querySelectorAll("#accentSwatches .swatch").forEach(b =>
@@ -437,7 +508,6 @@ function renderCore(){
   $("coreRows").innerHTML = rows.map(([k,v]) =>
     `<div class="core-row"><span class="k">${k}</span><span class="v">${esc(v)}</span></div>`).join("");
 }
-const TEAL = ["#0f2a27","#134e4a","#0f766e","#14b8a6","#2dd4bf","#99f6e4"];
 function level(points){
   if(points <= 0) return 0; if(points <= 2) return 1; if(points <= 5) return 2;
   if(points <= 10) return 3; if(points <= 20) return 4; return 5;
@@ -509,7 +579,7 @@ function render(){
         heatHtml += `<div class="cell unknown${sat?" sat":""}" data-day="${k}"
           title="${fmtDay(k)} · no reading (unknown)"></div>`;
       } else {
-        const c = (sat ? TEAL : accent().scale)[level(day.points)];
+        const c = (sat ? satScale() : accent().scale)[level(day.points)];
         heatHtml += `<div class="cell${sat?" sat":""}${k===selectedDay?" selected":""}"
           data-day="${k}" style="background:${c}"
           title="${fmtDay(k)} · +${day.points} pts"></div>`;
