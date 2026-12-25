@@ -143,6 +143,15 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 .panel{background:var(--card);border:1px solid var(--border);padding:24px 28px;margin-bottom:18px;
   clip-path:polygon(var(--cut) 0,100% 0,100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%,0 var(--cut))}
 .panel h3{font-size:19px;font-weight:700;margin-bottom:16px}
+.staff-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.staff-card{--fill:var(--card2);min-height:0}
+.staff-card .staff-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.staff-card .staff-name{font-size:19px;font-weight:800}
+.staff-card .staff-role{color:var(--muted);font-size:13px}
+.staff-card .big{margin-top:14px}
+.staff-card .staff-meta{color:var(--muted);font-size:13px;margin-top:10px;line-height:1.6}
+.staff-card .staff-note{font-size:13.5px;margin-top:8px;line-height:1.55}
+.staff-card.awaiting .big{color:var(--muted)}
 .contrib-stats{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:8px}
 .contrib-stats .v{font-size:32px;font-weight:800}
 .contrib-stats .l{color:var(--muted);font-size:13px;margin-top:3px}
@@ -269,6 +278,7 @@ body.lithic .navbtn,body.lithic .cell,body.lithic .chip,body.lithic .bar,
 body.lithic .bar .fill,body.lithic .reset-banner,body.lithic .error{border-radius:0}
 body.lithic .avatar,body.lithic .swatch .dotc{border-radius:0}
 body.lithic .card,body.lithic .panel{background:var(--bg)}
+body.lithic .staff-card{background:var(--card2)}
 /* ---------- width-aware: Space-style top nav below 1100px ---------- */
 @media(max-width:1100px){
   .layout{flex-direction:column}
@@ -288,6 +298,7 @@ body.lithic .card,body.lithic .panel{background:var(--bg)}
   .main{padding:18px 16px 40px}
   .topbar{flex-wrap:wrap}
   .cards{grid-template-columns:1fr}
+  .staff-grid{grid-template-columns:1fr}
   .profile h1{font-size:24px}.avatar{width:58px;height:58px}.avatar svg{width:27px;height:27px}
   .contrib-stats .v{font-size:25px}
   .contrib-stats .mid{text-align:left}.contrib-stats .right{text-align:left}
@@ -327,6 +338,11 @@ body.lithic .card,body.lithic .panel{background:var(--bg)}
         <div class="handle">@balraj+dumbledore · HQ dashboard</div></div>
       </div>
       <div class="cards" id="statCards"></div>
+
+      <div class="panel" id="staffPanel">
+        <h3>Staff</h3>
+        <div class="staff-grid" id="staffGrid"></div>
+      </div>
 
       <div class="panel">
         <h3>Contributions</h3>
@@ -573,6 +589,37 @@ function level(points){
   if(points <= 10) return 3; if(points <= 20) return 4; return 5;
 }
 
+function renderStaff(flag){
+  let staff = Array.isArray(pulse.staff) ? [...pulse.staff] : [];
+  if(!staff.some(m => m && m.id === "hermoine"))
+    staff.push({id:"hermoine", name:"Hermoine", role:"Knowledge · reading · study",
+      percent_used:null, reserve_percent_used:null, resets_at:null,
+      updated_at:null, note:"Pilot week — review ~2 Jan", readings:[]});
+  $("staffGrid").innerHTML = staff.map(m => {
+    const has = m.percent_used !== null && m.percent_used !== undefined;
+    const pct = has ? Math.max(0, Math.min(100, Number(m.percent_used) || 0)) : 0;
+    const resetT = m.resets_at ? Date.parse(m.resets_at) : NaN;
+    const rp = isNaN(resetT) ? null : istParts(resetT);
+    const meta = [];
+    if(rp) meta.push("Reset · " + DAYS[rp.dow] + " " + rp.d + " " + MONTHS[rp.m] +
+      " " + fmtTime(resetT) + " IST");
+    if(m.reserve_percent_used !== null && m.reserve_percent_used !== undefined)
+      meta.push("Reserve " + m.reserve_percent_used + "% touched");
+    if(m.updated_at) meta.push("Updated " + fmtStamp(m.updated_at));
+    return `<div class="card staff-card${has ? "" : " awaiting"}">
+      <div class="staff-head"><div class="staff-name">${esc(m.name)}</div>
+      <div class="staff-role">${esc(m.role)}</div></div>
+      <div class="big">${has ? esc(m.percent_used) + "<small>%</small>" : "—"}</div>
+      <div class="label">${has ? "This week · free plan" : "Awaiting first reading"}</div>
+      <div class="bar"><div class="fill" style="width:${pct}%"></div>
+      <div class="flag" style="left:${flag}%"></div></div>
+      <div class="flag-note">flag line at ${flag}%</div>
+      ${meta.length ? `<div class="staff-meta">${meta.map(esc).join("<br>")}</div>` : ""}
+      ${m.note ? `<div class="staff-note">${esc(m.note)}</div>` : ""}
+    </div>`;
+  }).join("");
+}
+
 function render(){
   const u = pulse.usage, cw = u.current_week;
   const readings = [...u.readings].sort((a,b) => Date.parse(a.at) - Date.parse(b.at));
@@ -610,6 +657,8 @@ function render(){
     <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 15c-1.5 1.2-2 5-2 5s3.8-.5 5-2"/><path d="M14 4c3-1.6 7-1 7-1s.6 4-1 7l-8.5 8.5a2.1 2.1 0 0 1-3-3z"/><circle cx="15" cy="9" r="1.8"/></svg></div>
       <div class="big">${projects.length}</div>
       <div class="label">Projects tracked · ${esc(countLine)}</div></div>`;
+
+  renderStaff(flag);
 
   /* contributions */
   const yearAgo = Date.now() - 365*86400000;
