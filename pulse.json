@@ -192,7 +192,7 @@
         }
       ],
       "reserve_percent_used": 0,
-      "resets_at": "2026-12-26T21:18:00+05:30",
+      "resets_at": "2027-01-02T23:55:00+05:30",
       "role": "Coordinator \u00b7 front door",
       "updated_at": "2026-12-26T23:55:52+05:30"
     },
@@ -224,8 +224,8 @@
         "percent_used": 0,
         "total_label": "2B"
       },
-      "resets_at": "2026-12-26T21:18:00+05:30",
-      "started_at": "2026-12-19T21:18:00+05:30"
+      "resets_at": "2027-01-02T23:55:00+05:30",
+      "started_at": "2026-12-26T23:55:00+05:30"
     },
     "flag_threshold_percent": 70,
     "plan": "free",
@@ -321,6 +321,13 @@
         "source": "chat-driven recorder"
       }
     ],
-    "weekly_reports": []
+    "weekly_reports": [
+      {
+        "week_ending": "2026-12-26T21:18:00+05:30",
+        "final_percent_used": 45,
+        "reserve_percent_used": 0,
+        "summary": "Week 2026-12-19 21:18 to 2026-12-26 21:18 IST closed at 45% (last pre-reset reading 2026-12-26 03:22 IST); reserve 0% of 2B used. Readings: 4% on Dec 20, 24% to 38% on Dec 25, 39% to 45% early Dec 26. New week 0% at 2026-12-26 23:55 IST; reset shown as 2027-01-02 23:55 IST, changed from Saturday 21:18 IST."
+      }
+    ]
   }
 }
