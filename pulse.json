@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T17:47:23+05:30",
+  "generated_at": "2026-12-27T17:47:17+05:30",
   "owner": {
     "muse": "Dumbledore",
     "name": "Balraj",
@@ -223,6 +223,22 @@
       "resets_at": "2026-12-28T14:47:00+05:30",
       "role": "Knowledge \u00b7 reading \u00b7 study",
       "updated_at": "2026-12-26T23:59:15+05:30"
+    },
+    {
+      "id": "ron",
+      "name": "Ron",
+      "role": "Life ops \u00b7 jobs \u00b7 reminders",
+      "percent_used": 0,
+      "reserve_percent_used": 0,
+      "resets_at": "2027-01-03T17:39:00+05:30",
+      "updated_at": "2026-12-27T17:46:00+05:30",
+      "note": "Recruited 27 Dec \u2014 life-ops desk",
+      "readings": [
+        {
+          "at": "2026-12-27T17:46:00+05:30",
+          "percent_used": 0
+        }
+      ]
     }
   ],
   "usage": {
