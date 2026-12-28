@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T20:23:43+05:30",
+  "generated_at": "2026-12-28T21:25:03+05:30",
   "owner": {
     "muse": "Dumbledore",
     "name": "Balraj",
@@ -128,7 +128,7 @@
       "id": "dumbledore",
       "name": "Dumbledore",
       "note": "Main Muse \u2014 single-writer of the pulse core",
-      "percent_used": 8,
+      "percent_used": 10,
       "readings": [
         {
           "at": "2026-12-20T12:00:00+05:30",
@@ -213,12 +213,16 @@
         {
           "at": "2026-12-28T20:23:43+05:30",
           "percent_used": 8
+        },
+        {
+          "at": "2026-12-28T21:25:03+05:30",
+          "percent_used": 10
         }
       ],
       "reserve_percent_used": 0,
       "resets_at": "2027-01-02T23:55:00+05:30",
       "role": "Coordinator \u00b7 front door",
-      "updated_at": "2026-12-28T20:23:43+05:30"
+      "updated_at": "2026-12-28T21:25:03+05:30"
     },
     {
       "id": "hermoine",
@@ -271,7 +275,7 @@
   ],
   "usage": {
     "current_week": {
-      "percent_used": 8,
+      "percent_used": 10,
       "reserve": {
         "percent_used": 0,
         "total_label": "2B"
@@ -405,6 +409,12 @@
       {
         "at": "2026-12-28T20:23:43+05:30",
         "percent_used": 8,
+        "reserve_percent_used": 0,
+        "source": "chat-driven recorder"
+      },
+      {
+        "at": "2026-12-28T21:25:03+05:30",
+        "percent_used": 10,
         "reserve_percent_used": 0,
         "source": "chat-driven recorder"
       }
