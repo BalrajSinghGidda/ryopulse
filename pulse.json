@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T19:59:55+05:30",
+  "generated_at": "2026-12-28T07:55:33+05:30",
   "owner": {
     "muse": "Dumbledore",
     "name": "Balraj",
@@ -216,7 +216,7 @@
       "id": "hermoine",
       "name": "Hermoine",
       "note": "Pilot week \u2014 review ~2 Jan",
-      "percent_used": 4,
+      "percent_used": 5,
       "readings": [
         {
           "at": "2026-12-26T02:30:21+05:30",
@@ -229,12 +229,16 @@
         {
           "at": "2026-12-26T23:59:15+05:30",
           "percent_used": 4
+        },
+        {
+          "at": "2026-12-28T07:55:33+05:30",
+          "percent_used": 5
         }
       ],
       "reserve_percent_used": 0,
       "resets_at": "2026-12-28T14:47:00+05:30",
       "role": "Knowledge \u00b7 reading \u00b7 study",
-      "updated_at": "2026-12-26T23:59:15+05:30"
+      "updated_at": "2026-12-28T07:55:33+05:30"
     },
     {
       "id": "ron",
