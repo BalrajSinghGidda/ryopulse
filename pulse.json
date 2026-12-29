@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T11:57:35+05:30",
+  "generated_at": "2026-12-29T21:19:00+05:30",
   "owner": {
     "muse": "Dumbledore",
     "name": "Balraj",
@@ -14,27 +14,84 @@
         "Chat-driven readings (change-only, 30-min throttle) plus Hermoine's relay to Dumbledore as single-writer",
         "8 themes x dark/light with accent mix-and-match and per-member theming toggle",
         "Installable PWA on desktop and Android; GitHub repo is the live data feed",
-        "Honest heatmap: days without readings stay hatched unknown, never interpolated"
+        "Honest heatmap: days without readings stay hatched unknown, never interpolated",
+        "MIT-licensed + PKGBUILD built; GitHub preservation-only, no AUR",
+        "Project detail pages (#project/<id>)",
+        "Ron joined the roster \u2014 three staff relaying readings"
       ],
       "id": "ryopulse",
       "last_commit": {
-        "date": "2026-12-26",
-        "hash": "0bf656e",
+        "hash": "06d2431",
+        "date": "2026-12-28",
         "pushed": true
       },
       "name": "RyoPulse",
-      "next_step": "Life-ops panels later (Qyro, reminders, Acer screen, Gmail)",
+      "next_step": "Life-ops panels later (Qyro, reminders, Acer screen, Gmail) \u2014 parked",
       "owner": "dumbledore",
       "parked": [
         "Life-ops panels (Qyro, reminders, Acer screen, Gmail)"
       ],
-      "phase": "Staff-first Hogwarts dashboard; 8 themes, per-member theming",
+      "phase": "Staff-first Hogwarts dashboard; MIT, packaged, preservation-only GitHub",
       "repo": "github.com/BalrajSinghGidda/ryopulse",
       "source": "RyoPulse chat 2026-12-25",
       "stack": "Static PWA on GitHub Pages + Muse Space, pulse.json feed",
       "started": "2026-12-25",
       "status": "building",
-      "updated_at": "2026-12-26T02:56:00+05:30"
+      "updated_at": "2026-12-29T21:19:00+05:30"
+    },
+    {
+      "id": "hogwarts",
+      "name": "Hogwarts",
+      "chat": "Hogwarts app \ud83c\udff0",
+      "status": "active",
+      "repo": "github.com/BalrajSinghGidda/hogwarts",
+      "owner": "dumbledore",
+      "description": "One window for all Balraj's Muses \u2014 per-Muse sessions, collapsible sidebar, badges/popups, downloads/uploads.",
+      "stack": "Python + GTK4/libadwaita + WebKitGTK on ryoku",
+      "phase": "Badges/popups + downloads done; MIT, packaged, preservation-only",
+      "last_commit": {
+        "hash": "3290774",
+        "date": "2026-12-28",
+        "pushed": true
+      },
+      "highlights": [
+        "Mod+S sole toggle, Mod+H scratchpad",
+        "Cold-start badges via DOM fallback + ~90s poll, no pane visit needed",
+        "Downloads to ~/Downloads/muse-hogwarts; uploads tested",
+        "Matugen system theme default, pink manual"
+      ],
+      "next_step": "Name, avatar style, Shawn slot",
+      "parked": [],
+      "started": "2026-12-27",
+      "updated_at": "2026-12-28T23:00:00+05:30",
+      "source": "Hogwarts app chat / MEMORY.md 2026-12-29"
+    },
+    {
+      "id": "ryopick",
+      "name": "RyoPick",
+      "chat": "RyoPick \ud83d\uddc2\ufe0f",
+      "status": "active",
+      "repo": "github.com/BalrajSinghGidda/ryopick",
+      "owner": "dumbledore",
+      "description": "Ryoku-style xdg-desktop-portal file chooser for Umbriel \u2014 Quickshell picker matching Ryofiles instead of the GTK dialog.",
+      "stack": "Python+Gio D-Bus backend + Quickshell/QML picker",
+      "phase": "Live as default picker, floating centered; MIT, packaged, public",
+      "last_commit": {
+        "hash": "7ef1b6d",
+        "date": "2026-12-28",
+        "pushed": true
+      },
+      "highlights": [
+        "Portal OpenFile/SaveFile backend + picker",
+        "Multi-select, keyboard-first, navigation/selection/save",
+        "Thumbnails, Recent, sort; floats centered 1040\u00d7680",
+        "Routing ON (FileChooser=ryopick;gtk) with tools/switch.sh escape hatch"
+      ],
+      "next_step": "Ryofiles upstream offer, AUR/Ryostore when chosen",
+      "parked": [],
+      "started": "2026-12-28",
+      "updated_at": "2026-12-28T23:00:00+05:30",
+      "source": "RyoPick chat / MEMORY.md 2026-12-29"
     },
     {
       "chat": "Ryopages desk (Hermoine)",
@@ -46,21 +103,21 @@
       ],
       "id": "ryopages",
       "last_commit": {
-        "date": "2026-12-23",
-        "hash": "63c6d8d",
+        "hash": "d503357",
+        "date": "2026-12-28",
         "pushed": true
       },
       "name": "Ryopages",
-      "next_step": "First real-book EPUB test on ryoku (genre sampler in ~/hermoine-space/books)",
+      "next_step": "Real-book EPUB test; packaging/AUR when chosen",
       "owner": "hermoine",
       "parked": [],
-      "phase": "Phase 3.2 shipped",
+      "phase": "PDF+EPUB; MIT + packaged, README audited",
       "repo": "github.com/BalrajSinghGidda/ryopages",
       "source": "Hermoine handover 2026-12-26",
       "stack": "Python + GTK4/libadwaita + Poppler + WebKitGTK",
       "started": "2026-12-22",
       "status": "active",
-      "updated_at": "2026-12-26T03:22:00+05:30"
+      "updated_at": "2026-12-28T23:00:00+05:30"
     },
     {
       "chat": "Ryonotes desk (Hermoine)",
@@ -73,25 +130,25 @@
       ],
       "id": "ryonotes",
       "last_commit": {
-        "date": "2026-12-22",
-        "hash": "7f138a5",
+        "hash": "dcb1c9f",
+        "date": "2026-12-28",
         "pushed": true
       },
       "name": "Ryonotes",
-      "next_step": "Await Balraj direction in her Ryonotes desk (packaging/split/Trilium parked)",
+      "next_step": "AUR submission; split view parked",
       "owner": "hermoine",
       "parked": [
         "Phase 4 packaging",
         "Side-by-side split view",
         "Trilium sync polish"
       ],
-      "phase": "Phase 3 shipped; Phase 4 packaging parked",
+      "phase": "MIT + packaged; AUR submission pending",
       "repo": "github.com/BalrajSinghGidda/ryonotes",
       "source": "Hermoine handover 2026-12-26",
       "stack": "Python + GTK4/libadwaita; local markdown vault (~/Notes)",
       "started": "2026-12-20",
-      "status": "active",
-      "updated_at": "2026-12-26T03:22:00+05:30"
+      "status": "paused",
+      "updated_at": "2026-12-28T23:00:00+05:30"
     },
     {
       "chat": "Check rx-scanner folder on Ryoku",
