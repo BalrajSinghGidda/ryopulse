@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RyoPulse — Hogwarts HQ</title>
+<title>RyoPulse — Corner Table HQ</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#070304">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -87,8 +87,20 @@ window.__PALETTES = {
        (direct load) -> main interface. Missing scope inherits unified. */
     if(localStorage.getItem("ryopulse-per-member")==="1"){
       var scopes=JSON.parse(localStorage.getItem("ryopulse-scopes")||"{}");
+      /* Rebrand migration: old member scope keys -> new ids, never
+         overwriting an existing new key. */
+      var alias={dumbledore:"clara",hermoine:"maya",hermione:"maya",ron:"sofia",ronald:"sofia"};
+      var migrated=false;
+      for(var oldId in alias){
+        if(scopes && scopes[oldId] && !scopes[alias[oldId]]){
+          scopes[alias[oldId]]=scopes[oldId]; migrated=true;
+        }
+        if(scopes && scopes[oldId]){ delete scopes[oldId]; migrated=true; }
+      }
+      if(migrated) localStorage.setItem("ryopulse-scopes",JSON.stringify(scopes));
       var hash=(location.hash||"").replace(/^#\/?/,"");
       var scopeId=hash.indexOf("member/")===0 ? hash.slice(7) : "main";
+      if(alias[scopeId]) scopeId=alias[scopeId];
       var cfg=scopes && scopes[scopeId];
       if(cfg){
         if(cfg.theme==="slate") cfg.theme="copper";
@@ -451,7 +463,7 @@ body.lithic .staff-card{background:var(--card2)}
     <button class="navbtn" data-view="settings" style="margin-top:10px"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg></span>Settings</button>
     <div class="side-foot">
       <div class="avatar"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 20.7C6.4 16.9 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.3.9 4.4 2.4C13.1 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7-9 10.8z"/></svg></div>
-      <div><div class="n">Hogwarts</div>
+      <div><div class="n">Corner Table</div>
       <div class="s"><span class="dot">●</span> synced core</div></div>
     </div>
   </aside>
@@ -464,8 +476,8 @@ body.lithic .staff-card{background:var(--card2)}
     <section class="view active" id="view-staff">
       <div class="profile">
         <div class="avatar"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 20.7C6.4 16.9 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.3.9 4.4 2.4C13.1 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7-9 10.8z"/></svg></div>
-        <div><h1>Hogwarts</h1>
-        <div class="handle">@hogwarts · HQ dashboard</div></div>
+        <div><h1>Corner Table</h1>
+        <div class="handle">@corner-table · HQ dashboard</div></div>
       </div>
       <div class="summary-strip" id="staffSummary"></div>
       <div class="panel" id="staffPanel">
@@ -477,8 +489,8 @@ body.lithic .staff-card{background:var(--card2)}
     <section class="view" id="view-home">
       <div class="profile">
         <div class="avatar" id="memberAvatar"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 20.7C6.4 16.9 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.3.9 4.4 2.4C13.1 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7-9 10.8z"/></svg></div>
-        <div><h1 id="memberTitle">Dumbledore</h1>
-        <div class="handle" id="memberHandle">@dumbledore · HQ dashboard</div></div>
+        <div><h1 id="memberTitle">Clara</h1>
+        <div class="handle" id="memberHandle">@clara · HQ dashboard</div></div>
       </div>
       <div class="cards" id="statCards"></div>
 
@@ -606,23 +618,23 @@ function fmtStamp(iso){ const t = Date.parse(iso); if(isNaN(t)) return esc(iso);
 let pulse = null, selectedDay = null;
 let route = {page:"staff", member:null, project:null};
 function staffList(){
-  let staff = pulse && Array.isArray(pulse.staff) ? [...pulse.staff] : [];
-  if(!staff.some(m => m && m.id === "hermoine"))
-    staff.push({id:"hermoine", name:"Hermoine", role:"Knowledge · reading · study",
-      percent_used:null, reserve_percent_used:null, resets_at:null,
-      updated_at:null, note:"Pilot week — review ~2 Jan", readings:[]});
-  return staff;
+  /* Render exactly the staff array from the feed — never synthesize
+     members. Absent staff renders an empty state. */
+  return pulse && Array.isArray(pulse.staff) ? pulse.staff.filter(m => m && m.id) : [];
 }
-const memberById = id => staffList().find(m => m.id === id) || staffList()[0];
+const MEMBER_ALIAS = {dumbledore:"clara", hermoine:"maya", hermione:"maya",
+                      ron:"sofia", ronald:"sofia"};
+const memberId = id => MEMBER_ALIAS[id] || id;
+const memberById = id => staffList().find(m => m.id === memberId(id)) || staffList()[0] || null;
 function memberReadings(m){
-  if(m.id === "dumbledore") return [...pulse.usage.readings];
-  return (m.readings || []).map(r => ({...r, source:r.source || "relayed to Dumbledore"}));
+  if(m.id === "clara") return [...pulse.usage.readings];
+  return (m.readings || []).map(r => ({...r, source:r.source || "relayed to Clara"}));
 }
 function memberResetIso(m){
-  return m.id === "dumbledore" ? pulse.usage.current_week.resets_at : m.resets_at;
+  return m.id === "clara" ? pulse.usage.current_week.resets_at : m.resets_at;
 }
 function memberPercent(m){
-  return m.id === "dumbledore" ? pulse.usage.current_week.percent_used : m.percent_used;
+  return m.id === "clara" ? pulse.usage.current_week.percent_used : m.percent_used;
 }
 
 /* Daily points: gain since previous reading, attributed to the reading's IST
@@ -679,6 +691,15 @@ try{
   scopes = JSON.parse(localStorage.getItem("ryopulse-scopes") || "{}") || {};
 }catch(e){}
 if(typeof scopes !== "object" || Array.isArray(scopes)) scopes = {};
+{ /* Rebrand migration: dumbledore/hermoine/ron scopes -> clara/maya/sofia,
+     never overwriting an existing new key. */
+  let migrated = false;
+  for(const [oldId, newId] of Object.entries(MEMBER_ALIAS)){
+    if(scopes[oldId] && !scopes[newId]) scopes[newId] = scopes[oldId];
+    if(scopes[oldId]){ delete scopes[oldId]; migrated = true; }
+  }
+  if(migrated){ try{ localStorage.setItem("ryopulse-scopes", JSON.stringify(scopes)); }catch(e){} }
+}
 function sanitizeConfig(cfg, fallback){
   const c = (cfg && typeof cfg === "object") ? {...cfg} : {};
   if(c.theme === "slate") c.theme = "copper"; /* Slate renamed Copper */
@@ -702,7 +723,7 @@ function setApplied(cfg){
 }
 { /* initial applied scope mirrors the head script (hash -> member/main) */
   const h = (location.hash || "").replace(/^#\/?/, "");
-  activeScope = h.startsWith("member/") ? (h.slice(7) || "main") : "main";
+  activeScope = h.startsWith("member/") ? memberId(h.slice(7) || "main") : "main";
   editingScope = activeScope;
   setApplied(configForScope(activeScope));
 }
@@ -736,7 +757,7 @@ function setPerMember(on){
   if(on){
     perMember = true;
     const ids = ["main", ...(pulse ? staffList().map(m => m.id)
-                                   : ["dumbledore", "hermoine"])];
+                                   : ["clara", "maya", "sofia"])];
     for(const id of ids)
       if(!scopes[id]) scopes[id] = {...unified}; /* seed: nothing jumps */
     saveScopes();
@@ -761,7 +782,7 @@ function renderScopeControls(){
   if(!perMember) return;
   $("editingScopeLabel").innerHTML = "Editing: <span>" + esc(scopeLabel(editingScope)) + "</span>";
   const ids = ["main", ...(pulse ? staffList().map(m => m.id)
-                                 : ["dumbledore", "hermoine"])];
+                                 : ["clara", "maya", "sofia"])];
   $("scopePicker").innerHTML = [...new Set(ids)].map(id =>
     `<button class="scope-btn${id === editingScope ? " active" : ""}" data-scope="${esc(id)}">${esc(scopeLabel(id))}</button>`).join("");
   document.querySelectorAll("#scopePicker .scope-btn").forEach(b =>
@@ -880,7 +901,7 @@ function renderStaff(flag){
   $("staffSummary").innerHTML = "<b>" + staff.length + " staff</b>" +
     (top ? " · highest usage <b>" + esc(top.name) + " " + esc(memberPercent(top)) + "%</b>" : "") +
     " · click a member for their dashboard";
-  $("staffGrid").innerHTML = staff.map(m => {
+  $("staffGrid").innerHTML = staff.length ? staff.map(m => {
     const mPct = memberPercent(m); const has = mPct !== null && mPct !== undefined;
     const pct = has ? Math.max(0, Math.min(100, Number(mPct) || 0)) : 0;
     const resetIso = memberResetIso(m); const resetT = resetIso ? Date.parse(resetIso) : NaN;
@@ -904,7 +925,7 @@ function renderStaff(flag){
       ${m.note ? `<div class="staff-note">${esc(m.note)}</div>` : ""}
       <div class="staff-open">Open dashboard →</div>
     </button>`;
-  }).join("");
+  }).join("") : '<p class="empty">No staff in the pulse core yet.</p>';
   document.querySelectorAll(".staff-card[data-member]").forEach(el =>
     el.addEventListener("click", () => { location.hash = "member/" + el.dataset.member; }));
 }
@@ -933,11 +954,18 @@ function renderSwitcher(){
 
 function render(){
   const u = pulse.usage, cw = u.current_week;
-  const member = memberById(route.member || "dumbledore");
-  const isMain = member.id === "dumbledore";
+  const member = memberById(route.member || "clara");
+  const isMain = !!member && member.id === "clara";
+  const projects = pulse.projects || [];
+  if(!member){ /* staff absent entirely: empty state, no fake member */
+    $("updatedTop").textContent = "live feed · updated " + fmtStamp(pulse.generated_at).replace(/(\d)(am|pm)/,"$1 $2");
+    $("pulseCore").innerHTML = '<span class="live">live feed</span> · updated ' + esc(fmtStamp(pulse.generated_at));
+    renderStaff(u.flag_threshold_percent ?? 70); renderSwitcher(); renderScopeControls();
+    renderCore(); renderProjects(projects, null); renderProjectDetail(projects);
+    return;
+  }
   const readings = memberReadings(member).sort((a,b) => Date.parse(a.at) - Date.parse(b.at));
   const days = computeDays(readings);
-  const projects = pulse.projects || [];
   const counts = {};
   for(const p of projects) counts[p.status] = (counts[p.status] || 0) + 1;
   const countLine = ["building","active","paused","complete"]
@@ -974,7 +1002,7 @@ function render(){
     <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 15c-1.5 1.2-2 5-2 5s3.8-.5 5-2"/><path d="M14 4c3-1.6 7-1 7-1s.6 4-1 7l-8.5 8.5a2.1 2.1 0 0 1-3-3z"/><circle cx="15" cy="9" r="1.8"/></svg></div>
       <div class="big">${isMain ? projects.length : readings.length}</div>
       <div class="label">${isMain ? "Projects tracked · " + esc(countLine)
-        : "Readings relayed · " + esc(member.note || "pilot")}</div></div>`;
+        : "Readings relayed · " + esc(member.note || "desk")}</div></div>`;
 
   renderStaff(flag);
   renderSwitcher();
@@ -1116,9 +1144,9 @@ function projectHtml(p){
 function renderProjects(projects, member){
   const html = projects.map(projectHtml).join("") ||
     '<p class="empty">No projects tracked yet.</p>';
-  $("projectsHome").innerHTML = (member && member.id !== "dumbledore")
+  $("projectsHome").innerHTML = (member && member.id !== "clara")
     ? '<p class="empty">' + esc(member.role || "Desk") +
-      ' — projects land here as the pilot grows.</p>'
+      ' — projects land here as the desk grows.</p>'
     : html;
   $("projectsPage").innerHTML = html;
   document.querySelectorAll(".project[data-project]").forEach(el => {
@@ -1223,7 +1251,7 @@ async function load(){
 $("refreshBtn").addEventListener("click", load);
 function parseRoute(){
   const h = location.hash.replace(/^#\/?/, "");
-  if(h.startsWith("member/")) return {page:"member", member:h.slice(7) || "dumbledore", project:null};
+  if(h.startsWith("member/")) return {page:"member", member:memberId(h.slice(7) || "clara"), project:null};
   /* Project detail wears the main-interface scope; remember the member we
      came from so the switcher keeps its active state. */
   if(h.startsWith("project/")) return {page:"project", member:route.member || null,
@@ -1250,7 +1278,7 @@ function applyRoute(){
     b.classList.toggle("active", active);
   });
   $("pageTitle").textContent = route.page === "staff" ? "Staff"
-    : route.page === "member" ? (pulse ? memberById(route.member).name : "Member")
+    : route.page === "member" ? (pulse && memberById(route.member) ? memberById(route.member).name : "Member")
     : route.page === "project" ? ((pulse && (pulse.projects || [])
         .find(p => p.id === route.project) || {}).name || "Project")
     : route.page[0].toUpperCase() + route.page.slice(1);
