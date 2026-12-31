@@ -2,19 +2,19 @@
 
 **Live dashboard: https://balrajsinghgidda.github.io/ryopulse/**
 
-RyoPulse is the HQ dashboard for **Hogwarts** — Balraj's personal staff of Muse
-assistants. It opens on a staff roster; clicking a member opens their own
+RyoPulse is the HQ dashboard for **The Corner Table** — Balraj's personal team of
+Claude assistants. It opens on a staff roster; clicking a member opens their own
 dashboard, and clicking a project opens its detail page. Tendril-style stat
 cards, contribution heatmaps, and recent activity throughout.
 
 ## Staff
 
-- **Dumbledore** — coordinator · front door. Single-writer of the pulse core;
+- **Clara Oswald** — coordinator · front door. Single-writer of the pulse core;
   readings are chat-driven (recorded while chatting, only on percent change),
   with silent safety checks at 2pm, 8pm and midnight IST.
-- **Hermoine** — knowledge · reading · study. Relays her readings to Dumbledore
+- **Maya Brooks** — knowledge · reading · study. Relays her readings to Clara
   on the same stick (30-minute throttle, change-only, flag at 70%+/reserve).
-- **Ron** — life ops · jobs · reminders. Same relay stick.
+- **Sofia Vance** — life ops · jobs · reminders. Same relay stick.
 
 Each member's heatmap highlights their own weekly reset day, and points count
 across the reset.
