@@ -1,23 +1,24 @@
 {
   "generated_at": "2026-12-31T17:50:01+05:30",
   "owner": {
-    "muse": "Dumbledore",
+    "muse": "Clara",
     "name": "Balraj",
     "timezone": "Asia/Calcutta"
   },
   "projects": [
     {
       "chat": "RyoPulse \ud83d\udc93",
-      "description": "Tendril-style Hogwarts HQ dashboard tracking staff Muse usage and project progress. It opens on the staff roster, and each member gets their own scoped dashboard.",
+      "description": "Tendril-style team HQ dashboard tracking staff Muse usage and project progress. It opens on the staff roster, and each member gets their own scoped dashboard.",
       "highlights": [
-        "Staff roster landing with per-member dashboards and sidebar/topbar switcher",
-        "Chat-driven readings (change-only, 30-min throttle) plus Hermoine's relay to Dumbledore as single-writer",
+        "Team roster landing with per-member dashboards and sidebar/topbar switcher",
+        "Chat-driven readings (change-only, 30-min throttle) plus Maya's relay to Clara as single-writer",
         "8 themes x dark/light with accent mix-and-match and per-member theming toggle",
         "Installable PWA on desktop and Android; GitHub repo is the live data feed",
         "Honest heatmap: days without readings stay hatched unknown, never interpolated",
         "MIT-licensed + PKGBUILD built; GitHub preservation-only, no AUR",
         "Project detail pages (#project/<id>)",
-        "Ron joined the roster \u2014 three staff relaying readings"
+        "Sofia joined the roster \u2014 three teammates relaying readings",
+        "Rebranded 2026-12-31: Clara \u00b7 Maya \u00b7 Sofia (Ivy parked), team name TBD"
       ],
       "id": "ryopulse",
       "last_commit": {
@@ -27,17 +28,17 @@
       },
       "name": "RyoPulse",
       "next_step": "Life-ops panels later (Qyro, reminders, Acer screen, Gmail) \u2014 parked",
-      "owner": "dumbledore",
+      "owner": "clara",
       "parked": [
         "Life-ops panels (Qyro, reminders, Acer screen, Gmail)"
       ],
-      "phase": "Staff-first Hogwarts dashboard; MIT, packaged, preservation-only GitHub",
+      "phase": "Team-first dashboard; MIT, packaged, preservation-only GitHub",
       "repo": "github.com/BalrajSinghGidda/ryopulse",
       "source": "RyoPulse chat 2026-12-25",
       "stack": "Static PWA on GitHub Pages + Muse Space, pulse.json feed",
       "started": "2026-12-25",
       "status": "building",
-      "updated_at": "2026-12-29T21:19:00+05:30"
+      "updated_at": "2026-12-31T18:07:00+05:30"
     },
     {
       "id": "hogwarts",
@@ -45,7 +46,7 @@
       "chat": "Hogwarts app \ud83c\udff0",
       "status": "active",
       "repo": "github.com/BalrajSinghGidda/hogwarts",
-      "owner": "dumbledore",
+      "owner": "clara",
       "description": "One window for all Balraj's Muses \u2014 per-Muse sessions, collapsible sidebar, badges/popups, downloads/uploads.",
       "stack": "Python + GTK4/libadwaita + WebKitGTK on ryoku",
       "phase": "Badges/popups + downloads done; MIT, packaged, preservation-only",
@@ -72,7 +73,7 @@
       "chat": "RyoPick \ud83d\uddc2\ufe0f",
       "status": "active",
       "repo": "github.com/BalrajSinghGidda/ryopick",
-      "owner": "dumbledore",
+      "owner": "clara",
       "description": "Ryoku-style xdg-desktop-portal file chooser for Umbriel \u2014 Quickshell picker matching Ryofiles instead of the GTK dialog.",
       "stack": "Python+Gio D-Bus backend + Quickshell/QML picker",
       "phase": "Live as default picker, floating centered; MIT, packaged, public",
@@ -94,7 +95,7 @@
       "source": "RyoPick chat / MEMORY.md 2026-12-29"
     },
     {
-      "chat": "Ryopages desk (Hermoine)",
+      "chat": "Ryopages desk (Maya)",
       "description": "Ryoku-native PDF and EPUB reader for Balraj's desktop. PDFs open from anywhere with recents and resume; EPUB reading reached search/highlights parity in Phase 3.2.",
       "highlights": [
         "PDFs anywhere: open-from-anywhere, recents and resume",
@@ -109,18 +110,18 @@
       },
       "name": "Ryopages",
       "next_step": "Real-book EPUB test; packaging/AUR when chosen",
-      "owner": "hermoine",
+      "owner": "maya",
       "parked": [],
       "phase": "PDF+EPUB; MIT + packaged, README audited",
       "repo": "github.com/BalrajSinghGidda/ryopages",
-      "source": "Hermoine handover 2026-12-26",
+      "source": "Maya handover 2026-12-26",
       "stack": "Python + GTK4/libadwaita + Poppler + WebKitGTK",
       "started": "2026-12-22",
       "status": "active",
       "updated_at": "2026-12-28T23:00:00+05:30"
     },
     {
-      "chat": "Ryonotes desk (Hermoine)",
+      "chat": "Ryonotes desk (Maya)",
       "description": "Ryoku-native notes editor over a local markdown vault, in lithic/Ryofiles style with the system matugen palette. The writing pane stays big and the sidebar stays slim.",
       "highlights": [
         "Wikilinks, backlinks, tags and graph view",
@@ -136,7 +137,7 @@
       },
       "name": "Ryonotes",
       "next_step": "AUR submission; split view parked",
-      "owner": "hermoine",
+      "owner": "maya",
       "parked": [
         "Phase 4 packaging",
         "Side-by-side split view",
@@ -144,7 +145,7 @@
       ],
       "phase": "MIT + packaged; AUR submission pending",
       "repo": "github.com/BalrajSinghGidda/ryonotes",
-      "source": "Hermoine handover 2026-12-26",
+      "source": "Maya handover 2026-12-26",
       "stack": "Python + GTK4/libadwaita; local markdown vault (~/Notes)",
       "started": "2026-12-20",
       "status": "paused",
@@ -166,7 +167,7 @@
       },
       "name": "rx-scanner",
       "next_step": null,
-      "owner": "dumbledore",
+      "owner": "clara",
       "parked": [
         "Stale sample confidences in deck \u2014 Balraj declined patch"
       ],
@@ -182,8 +183,8 @@
   "schema_version": 1,
   "staff": [
     {
-      "id": "dumbledore",
-      "name": "Dumbledore",
+      "id": "clara",
+      "name": "Clara",
       "note": "Main Muse \u2014 single-writer of the pulse core",
       "percent_used": 20,
       "readings": [
@@ -310,9 +311,9 @@
       "updated_at": "2026-12-31T17:50:01+05:30"
     },
     {
-      "id": "hermoine",
-      "name": "Hermoine",
-      "note": "Pilot week \u2014 review ~2 Jan",
+      "id": "maya",
+      "name": "Maya",
+      "note": "Research-and-docs slice; pilot review ~2 Jan",
       "percent_used": 2,
       "readings": [
         {
@@ -350,8 +351,8 @@
       "updated_at": "2026-12-31T15:57:16+05:30"
     },
     {
-      "id": "ron",
-      "name": "Ron",
+      "id": "sofia",
+      "name": "Sofia",
       "role": "Life ops \u00b7 jobs \u00b7 reminders",
       "percent_used": 0,
       "reserve_percent_used": 0,
