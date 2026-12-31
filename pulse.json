@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T18:20:17+05:30",
+  "generated_at": "2026-12-31T18:53:31+05:30",
   "owner": {
     "muse": "Clara",
     "name": "Balraj",
@@ -41,31 +41,32 @@
       "updated_at": "2026-12-31T18:07:00+05:30"
     },
     {
-      "id": "hogwarts",
-      "name": "Hogwarts",
-      "chat": "Hogwarts app \ud83c\udff0",
+      "id": "corner-table",
+      "name": "Corner Table",
+      "chat": "Corner Table \u2615",
       "status": "active",
-      "repo": "github.com/BalrajSinghGidda/hogwarts",
+      "repo": "github.com/BalrajSinghGidda/corner-table",
       "owner": "clara",
       "description": "One window for all Balraj's Muses \u2014 per-Muse sessions, collapsible sidebar, badges/popups, downloads/uploads.",
       "stack": "Python + GTK4/libadwaita + WebKitGTK on ryoku",
-      "phase": "Badges/popups + downloads done; MIT, packaged, preservation-only",
+      "phase": "Renamed from Hogwarts 2026-12-31; badges/popups + downloads done; MIT, packaged, preservation-only",
       "last_commit": {
-        "hash": "3290774",
-        "date": "2026-12-28",
+        "hash": "db46953",
+        "date": "2026-12-31",
         "pushed": true
       },
       "highlights": [
-        "Mod+S sole toggle, Mod+H scratchpad",
+        "Mod+S sole toggle (corner-table scratchpad), Mod+H general scratchpad",
         "Cold-start badges via DOM fallback + ~90s poll, no pane visit needed",
-        "Downloads to ~/Downloads/muse-hogwarts; uploads tested",
-        "Matugen system theme default, pink manual"
+        "Downloads to ~/Downloads/muse-corner-table; uploads tested",
+        "Matugen system theme default, pink manual",
+        "Roster Clara Oswald \u00b7 Maya Brooks \u00b7 Sofia Vance, session ids stable"
       ],
-      "next_step": "Name, avatar style, Shawn slot",
+      "next_step": "Avatar style, Shawn slot",
       "parked": [],
       "started": "2026-12-27",
-      "updated_at": "2026-12-28T23:00:00+05:30",
-      "source": "Hogwarts app chat / MEMORY.md 2026-12-29"
+      "updated_at": "2026-12-31T18:30:00+05:30",
+      "source": "Corner Table desk 2026-12-31"
     },
     {
       "id": "ryopick",
@@ -186,7 +187,7 @@
       "id": "clara",
       "name": "Clara",
       "note": "Main Muse \u2014 single-writer of the pulse core",
-      "percent_used": 21,
+      "percent_used": 24,
       "readings": [
         {
           "at": "2026-12-20T12:00:00+05:30",
@@ -307,12 +308,16 @@
         {
           "at": "2026-12-31T18:20:17+05:30",
           "percent_used": 21
+        },
+        {
+          "at": "2026-12-31T18:53:31+05:30",
+          "percent_used": 24
         }
       ],
       "reserve_percent_used": 0,
       "resets_at": "2027-01-02T23:55:00+05:30",
       "role": "Coordinator \u00b7 front door",
-      "updated_at": "2026-12-31T18:20:17+05:30"
+      "updated_at": "2026-12-31T18:53:31+05:30"
     },
     {
       "id": "maya",
@@ -373,7 +378,7 @@
   ],
   "usage": {
     "current_week": {
-      "percent_used": 21,
+      "percent_used": 24,
       "reserve": {
         "percent_used": 0,
         "total_label": "2B"
@@ -561,6 +566,12 @@
       {
         "at": "2026-12-31T18:20:17+05:30",
         "percent_used": 21,
+        "reserve_percent_used": 0,
+        "source": "chat-driven recorder"
+      },
+      {
+        "at": "2026-12-31T18:53:31+05:30",
+        "percent_used": 24,
         "reserve_percent_used": 0,
         "source": "chat-driven recorder"
       }
