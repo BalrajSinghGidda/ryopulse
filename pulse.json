@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T19:59:30+05:30",
+  "generated_at": "2027-01-01T11:57:36+05:30",
   "owner": {
     "muse": "Clara",
     "name": "Balraj",
@@ -333,7 +333,7 @@
       "id": "maya",
       "name": "Maya",
       "note": "Research-and-docs slice; pilot review ~2 Jan",
-      "percent_used": 2,
+      "percent_used": 3,
       "readings": [
         {
           "at": "2026-12-26T02:30:21+05:30",
@@ -362,12 +362,16 @@
         {
           "at": "2026-12-31T15:57:16+05:30",
           "percent_used": 2
+        },
+        {
+          "at": "2027-01-01T11:57:36+05:30",
+          "percent_used": 3
         }
       ],
       "reserve_percent_used": 0,
       "resets_at": "2027-01-04T15:57:00+05:30",
       "role": "Knowledge \u00b7 reading \u00b7 study",
-      "updated_at": "2026-12-31T15:57:16+05:30"
+      "updated_at": "2027-01-01T11:57:36+05:30"
     },
     {
       "id": "sofia",
